@@ -37,16 +37,26 @@ button.full{width:100%;margin-top:16px}
 footer{text-align:center;padding:25px;color:#69766d}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button{flex:1}
- .services{
-display:grid;
+ .menu-container{
+position:relative;
+margin:15px 0;
+}
+.menu-toggle{
+width:100%;
+text-align:left;
+font-size:18px;
+}
+.services{
+display:none;
 grid-template-columns:1fr 1fr;
 gap:12px;
+margin-top:10px;
 }
 .services button{
-min-height:85px;
-font-size:16px;
+min-height:75px;
+font-size:15px;
 background:linear-gradient(135deg,#087a42,#064d31);
-box-shadow:0 4px 10px #00000018;
+}
 }
 </style>
 </head>
@@ -64,15 +74,16 @@ box-shadow:0 4px 10px #00000018;
 </section>
 
 <main>
- <section class="card">
-<h2>🚀 የCITY GO ADDIS አገልግሎቶች</h2>
+ <div class="menu-container">
+<button class="menu-toggle" onclick="toggleServicesMenu()">☰ አገልግሎቶች</button>
 
-<div class="services">
-<button onclick="showSection('search')">🚕 የከተማ ታክሲ</button>
-<button onclick="showSection('search')">🚘 ከከተማ ወደ ከተማ</button>
-<button onclick="showSection('search')">🤝 የጋራ ጉዞ</button>
-<button onclick="showSection('publish')">📦 ዕቃ ማጓጓዝ</button>
-<button onclick="alert('የደህንነት አገልግሎት በልማት ላይ ነው።')">🆘 የደህንነት እገዛ</button>
+<div id="servicesMenu" class="services">
+<button onclick="showSection('search');toggleServicesMenu()">🚕 የከተማ ታክሲ</button>
+<button onclick="showSection('search');toggleServicesMenu()">🚘 ከከተማ ወደ ከተማ</button>
+<button onclick="showSection('search');toggleServicesMenu()">🤝 የጋራ ጉዞ</button>
+<button onclick="showSection('publish');toggleServicesMenu()">📦 ዕቃ ማጓጓዝ</button>
+<button onclick="alert('የደህንነት አገልግሎት በልማት ላይ ነው።');toggleServicesMenu()">🆘 የደህንነት እገዛ</button>
+</div>
 </div>
 </section>
 <nav>
@@ -156,7 +167,10 @@ box-shadow:0 4px 10px #00000018;
 let trips=JSON.parse(localStorage.getItem("addisTrips")||"[]");
 let english=false;
 
-function showSection(which){
+function toggleServicesMenu(){
+let menu=document.getElementById("servicesMenu");
+menu.style.display=menu.style.display==="grid"?"none":"grid";
+}
 document.getElementById("searchSection").style.display=which==="search"?"block":"none";
 document.getElementById("publishSection").style.display=which==="publish"?"block":"none";
 }
