@@ -177,7 +177,7 @@ let commission=t.fare*0.02;
 return `<div class="trip">
 <strong>${t.from} ➜ ${t.to}</strong>
 <p>📅 ${t.date} | 👥 ${t.seats} seats</p>
-<p>👤 ${t.name} | 📞 ${t.phone}</p>
+<p>👤 ${t.name}</p>
 <p class="price">${t.fare.toLocaleString()} ETB / person</p>
 <p class="small">2% demo commission: ${commission.toFixed(2)} ETB per fare</p>
 </div>`;
