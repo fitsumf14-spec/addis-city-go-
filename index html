@@ -1,1 +1,227 @@
 ADDIS CITY GO - Ethiopia Intercity Ride Sharing
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADDIS CITY GO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f4;color:#17251c}
+header{background:#087a42;color:white;padding:22px 18px;border-radius:0 0 25px 25px}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px}
+.brand span{color:#ffd32a}
+header p{margin:8px 0}
+.lang{float:right;padding:8px;border:0;border-radius:8px}
+.hero{padding:24px 18px;background:linear-gradient(130deg,#087a42,#064d31);color:white}
+.hero h1{font-size:29px;margin:5px 0 12px}
+.hero p{line-height:1.6}
+main{max-width:700px;margin:auto;padding:16px}
+.card{background:white;border-radius:17px;padding:18px;margin:15px 0;box-shadow:0 4px 15px #0000000c}
+h2{font-size:20px;margin-top:0;color:#087a42}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #d5ded8;border-radius:10px;font-size:16px;background:white}
+button{border:0;border-radius:10px;padding:13px 17px;background:#087a42;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button.secondary{background:#f2c51a;color:#202820}
+button.full{width:100%;margin-top:16px}
+.trip{border:1px solid #e1e9e3;border-radius:12px;padding:14px;margin:12px 0}
+.trip strong{color:#087a42;font-size:18px}
+.trip p{margin:7px 0}
+.price{font-size:20px;font-weight:bold}
+.small{font-size:13px;color:#68756c}
+footer{text-align:center;padding:25px;color:#69766d}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{flex:1}
+</style>
+</head>
+<body>
+<header>
+<button class="lang secondary" onclick="toggleLanguage()" id="language">English</button>
+<div class="brand">ADDIS <span>CITY</span> GO</div>
+<p id="tagline">ከከተማ ወደ ከተማ በቀላሉ ይጓዙ</p>
+</header>
+
+<section class="hero">
+<h1 id="heroTitle">የኢትዮጵያ የጉዞ መድረክ</h1>
+<p id="heroText">ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም የሚጓዙበትን መኪና ያስመዝግቡ።</p>
+</section>
+
+<main>
+<nav>
+<button onclick="showSection('search')" id="searchTab">ጉዞ ፈልግ</button>
+<button onclick="showSection('publish')" id="publishTab">ጉዞ አስመዝግብ</button>
+</nav>
+
+<section id="searchSection" class="card">
+<h2 id="searchTitle">🔎 ጉዞ ፈልግ</h2>
+<label id="fromLabel">ከየት?</label>
+<select id="searchFrom">
+<option value="">ከተማ ምረጥ</option>
+<option>አዲስ አበባ</option><option>አዳማ</option>
+<option>ሐዋሳ</option><option>ባህር ዳር</option>
+<option>ጎንደር</option><option>መቀሌ</option>
+<option>ድሬዳዋ</option><option>ጅማ</option>
+<option>ደሴ</option><option>ወላይታ ሶዶ</option>
+</select>
+<label id="toLabel">ወዴት?</label>
+<select id="searchTo">
+<option value="">ከተማ ምረጥ</option>
+<option>አዲስ አበባ</option><option>አዳማ</option>
+<option>ሐዋሳ</option><option>ባህር ዳር</option>
+<option>ጎንደር</option><option>መቀሌ</option>
+<option>ድሬዳዋ</option><option>ጅማ</option>
+<option>ደሴ</option><option>ወላይታ ሶዶ</option>
+</select>
+<label id="dateLabel">የጉዞ ቀን</label>
+<input type="date" id="searchDate">
+<button class="full" onclick="searchTrips()" id="searchButton">ጉዞ ፈልግ</button>
+<div id="searchResults"></div>
+</section>
+
+<section id="publishSection" class="card" style="display:none">
+<h2 id="publishTitle">🚘 ጉዞ አስመዝግብ</h2>
+<label id="nameLabel">ሙሉ ስም</label>
+<input id="driverName" placeholder="ስምዎን ያስገቡ">
+<label id="phoneLabel">ስልክ ቁጥር</label>
+<input id="driverPhone" type="tel" placeholder="09XXXXXXXX">
+<label id="originLabel">መነሻ ከተማ</label>
+<select id="tripFrom">
+<option value="">ከተማ ምረጥ</option>
+<option>አዲስ አበባ</option><option>አዳማ</option>
+<option>ሐዋሳ</option><option>ባህር ዳር</option>
+<option>ጎንደር</option><option>መቀሌ</option>
+<option>ድሬዳዋ</option><option>ጅማ</option>
+<option>ደሴ</option><option>ወላይታ ሶዶ</option>
+</select>
+<label id="destinationLabel">መድረሻ ከተማ</label>
+<select id="tripTo">
+<option value="">ከተማ ምረጥ</option>
+<option>አዲስ አበባ</option><option>አዳማ</option>
+<option>ሐዋሳ</option><option>ባህር ዳር</option>
+<option>ጎንደር</option><option>መቀሌ</option>
+<option>ድሬዳዋ</option><option>ጅማ</option>
+<option>ደሴ</option><option>ወላይታ ሶዶ</option>
+</select>
+<label id="tripDateLabel">የጉዞ ቀን</label>
+<input type="date" id="tripDate">
+<label id="seatsLabel">የተሳፋሪ መቀመጫ ብዛት</label>
+<input type="number" id="seats" min="1" max="50" placeholder="ለምሳሌ 4">
+<label id="fareLabel">የአንድ ተሳፋሪ ዋጋ (በብር)</label>
+<input type="number" id="fare" min="1" placeholder="ለምሳሌ 500">
+<button class="full" onclick="publishTrip()" id="publishButton">ጉዞውን አስመዝግብ</button>
+<p class="small" id="commissionNote">የመድረኩ ኮሚሽን፦ 2% ከተጠናቀቀ ጉዞ ገቢ።</p>
+</section>
+
+<section class="card">
+<h2 id="allTripsTitle">📋 የተመዘገቡ ጉዞዎች</h2>
+<div id="allTrips"></div>
+</section>
+</main>
+
+<footer>
+<strong>ADDIS CITY GO 🇪🇹</strong>
+<p id="footerText">የኢትዮጵያ የከተማ ለከተማ ጉዞ መድረክ</p>
+<p class="small">Demo version – የሙከራ ስሪት</p>
+</footer>
+
+<script>
+let trips=JSON.parse(localStorage.getItem("addisTrips")||"[]");
+let english=false;
+
+function showSection(which){
+document.getElementById("searchSection").style.display=which==="search"?"block":"none";
+document.getElementById("publishSection").style.display=which==="publish"?"block":"none";
+}
+
+function publishTrip(){
+let name=document.getElementById("driverName").value.trim();
+let phone=document.getElementById("driverPhone").value.trim();
+let from=document.getElementById("tripFrom").value;
+let to=document.getElementById("tripTo").value;
+let date=document.getElementById("tripDate").value;
+let seats=Number(document.getElementById("seats").value);
+let fare=Number(document.getElementById("fare").value);
+
+if(!name||!phone||!from||!to||!date||!seats||!fare){
+alert(english?"Please complete all fields.":"እባክዎ ሁሉንም ቦታዎች ይሙሉ።");
+return;
+}
+if(from===to){
+alert(english?"Origin and destination must be different.":"መነሻና መድረሻ የተለያዩ መሆን አለባቸው።");
+return;
+}
+if(new Date(date+"T00:00:00")<new Date(new Date().toDateString())){
+alert(english?"Choose a future date.":"የወደፊት ቀን ይምረጡ።");
+return;
+}
+trips.push({name,phone,from,to,date,seats,fare});
+localStorage.setItem("addisTrips",JSON.stringify(trips));
+alert(english?"Trip published in this demo!":"ጉዞው በሙከራው አፕ ተመዝግቧል!");
+document.getElementById("driverName").value="";
+document.getElementById("driverPhone").value="";
+document.getElementById("seats").value="";
+document.getElementById("fare").value="";
+renderTrips();
+showSection("search");
+}
+
+function tripHTML(t){
+let commission=t.fare*0.02;
+return `<div class="trip">
+<strong>${t.from} ➜ ${t.to}</strong>
+<p>📅 ${t.date} | 👥 ${t.seats} seats</p>
+<p>👤 ${t.name} | 📞 ${t.phone}</p>
+<p class="price">${t.fare.toLocaleString()} ETB / person</p>
+<p class="small">2% demo commission: ${commission.toFixed(2)} ETB per fare</p>
+</div>`;
+}
+
+function renderTrips(){
+let html=trips.length?trips.map(tripHTML).join(""):(english?"No trips published yet.":"እስካሁን ምንም ጉዞ አልተመዘገበም።");
+document.getElementById("allTrips").innerHTML=html;
+}
+
+function searchTrips(){
+let from=document.getElementById("searchFrom").value;
+let to=document.getElementById("searchTo").value;
+let date=document.getElementById("searchDate").value;
+let found=trips.filter(t=>(!from||t.from===from)&&(!to||t.to===to)&&(!date||t.date===date));
+document.getElementById("searchResults").innerHTML="<h3>"+(english?"Search results":"የፍለጋ ውጤት")+"</h3>"+(found.length?found.map(tripHTML).join(""):(english?"No matching trips found.":"የሚፈልጉት ጉዞ አልተገኘም።"));
+}
+
+function toggleLanguage(){
+english=!english;
+document.documentElement.lang=english?"en":"am";
+document.getElementById("language").textContent=english?"አማርኛ":"English";
+const words={
+tagline:["Travel easily from city to city","ከከተማ ወደ ከተማ በቀላሉ ይጓዙ"],
+heroTitle:["Ethiopia's travel platform","የኢትዮጵያ የጉዞ መድረክ"],
+heroText:["Find a trip, reserve a seat, or publish your journey.","ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም ጉዞዎን ያስመዝግቡ።"],
+searchTab:["Find a trip","ጉዞ ፈልግ"],
+publishTab:["Publish a trip","ጉዞ አስመዝግብ"],
+searchTitle:["🔎 Find a trip","🔎 ጉዞ ፈልግ"],
+fromLabel:["From?","ከየት?"],
+toLabel:["To?","ወዴት?"],
+dateLabel:["Travel date","የጉዞ ቀን"],
+searchButton:["Search trips","ጉዞ ፈልግ"],
+publishTitle:["🚘 Publish a trip","🚘 ጉዞ አስመዝግብ"],
+nameLabel:["Full name","ሙሉ ስም"],
+phoneLabel:["Phone number","ስልክ ቁጥር"],
+originLabel:["Origin city","መነሻ ከተማ"],
+destinationLabel:["Destination city","መድረሻ ከተማ"],
+tripDateLabel:["Travel date","የጉዞ ቀን"],
+seatsLabel:["Available seats","የመቀመጫ ብዛት"],
+fareLabel:["Fare per passenger (ETB)","የአንድ ተሳፋሪ ዋጋ (ብር)"],
+publishButton:["Publish trip","ጉዞውን አስመዝግብ"],
+commissionNote:["Platform commission: 2% of completed trip revenue.","የመድረኩ ኮሚሽን፦ 2% ከተጠናቀቀ ጉዞ ገቢ።"],
+allTripsTitle:["📋 Published trips","📋 የተመዘገቡ ጉዞዎች"],
+footerText:["Ethiopia intercity travel platform","የኢትዮጵያ የከተማ ለከተማ ጉዞ መድረክ"]
+};
+for(let id in words)document.getElementById(id).textContent=words[id][english?0:1];
+renderTrips();
+}
+renderTrips();
+</script>
+</body>
+</html>
