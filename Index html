@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADDIS CITY GO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f4;color:#17251c;font-family:Arial,sans-serif}
+header{background:#087b43;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0}
+main{max-width:650px;margin:auto;padding:15px}
+.hero{background:#075e35;color:white;border-radius:18px;padding:25px 15px;text-align:center}
+.hero h2{font-size:27px;margin:8px}
+.flag{height:8px;background:linear-gradient(90deg,#07823e 33%,#f5d323 33% 66%,#d92332 66%)}
+.card{background:white;border-radius:16px;padding:17px;margin:15px 0;box-shadow:0 3px 12px #0001}
+h3{margin-top:0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select{width:100%;padding:13px;border:1px solid #ccd8cf;border-radius:9px;font-size:16px}
+button{border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{background:#087b43;color:white;width:100%;margin-top:15px}
+.secondary{background:#e5f2e9;color:#075e35}
+.tabs{display:flex;gap:7px;margin:15px 0}
+.tabs button{flex:1;background:#dcebe1;color:#075e35}
+.tabs button.active{background:#087b43;color:white}
+.ride{border:1px solid #e0e8e2;border-radius:12px;padding:13px;margin:12px 0}
+.price{color:#087b43;font-size:20px;font-weight:bold}
+.small{font-size:12px;color:#66736a;line-height:1.5}
+footer{text-align:center;padding:25px;color:#66736a}
+</style>
+</head>
+<body>
+<header>
+<h1>🇪🇹 ADDIS CITY GO</h1>
+<p>Travel Together · Connect Ethiopia</p>
+</header>
+<div class="flag"></div>
+<main>
+<section class="hero">
+<div style="font-size:42px">🚘 🇪🇹</div>
+<h2>አብረን እንጓዝ!</h2>
+<p>Find your ride between Ethiopian cities</p>
+</section>
+
+<div class="tabs">
+<button class="active" onclick="show('search',this)">ጉዞ ፈልግ</button>
+<button onclick="show('offer',this)">ጉዞ አቅርብ</button>
+</div>
+
+<section id="search" class="card">
+<h3>🔎 ጉዞ ፈልግ / Find a Ride</h3>
+<label>መነሻ / From</label>
+<input id="from" placeholder="አዲስ አበባ">
+<label>መድረሻ / To</label>
+<input id="to" placeholder="ባህር ዳር">
+<label>የጉዞ ቀን / Date</label>
+<input id="date" type="date">
+<button class="primary" onclick="searchRides()">ጉዞ ፈልግ / Search</button>
+<div id="results"></div>
+</section>
+
+<section id="offer" class="card" hidden>
+<h3>🚗 ጉዞህን አጋራ / Offer a Ride</h3>
+<label>ስም / Driver name</label>
+<input id="driver" placeholder="ስም">
+<label>ስልክ / Phone</label>
+<input id="phone" placeholder="+251...">
+<label>መነሻ / From</label>
+<input id="pfrom" placeholder="አዲስ አበባ">
+<label>መድረሻ / To</label>
+<input id="pto" placeholder="ሀዋሳ">
+<label>ቀን / Date</label>
+<input id="pdate" type="date">
+<label>መቀመጫ / Available seats</label>
+<select id="seats">
+<option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<label>ዋጋ በአንድ ሰው (ETB)</label>
+<input id="fare" type="number" placeholder="500">
+<button class="primary" onclick="publishRide()">ጉዞ አስቀምጥ / Publish</button>
+</section>
+
+<section class="card">
+<h3>🛡️ ADDIS CITY GO</h3>
+<p>Safe · Affordable · On Time</p>
+<p class="small">የመድረኩ ኮሚሽን 2% ነው። ይህ የሙከራ ስሪት ነው፤ እውነተኛ ክፍያና ቦታ ማስያዝ ገና አልተገናኙም።</p>
+</section>
+</main>
+<footer>ADDIS CITY GO © 2026 · Ethiopia</footer>
+
+<script>
+let rides=JSON.parse(localStorage.getItem("addisRides")||"[]");
+function show(id,btn){
+document.getElementById("search").hidden=id!=="search";
+document.getElementById("offer").hidden=id!=="offer";
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+function publishRide(){
+let r={
+driver:driver.value.trim(),phone:phone.value.trim(),
+from:pfrom.value.trim(),to:pto.value.trim(),
+date:pdate.value,seats:seats.value,fare:Number(fare.value)
+};
+if(!r.driver||!r.ph
+);
+let out=document.getElementById("results");
+if(!found.length){out.innerHTML="<p>ጉዞ አልተገኘም።</p>";return;}
+out.innerHTML=found.map(r=>`
+<div class="ride">
+<b>${r.from} → ${r.to}</b>
+<p>📅 ${r.date} · 🚘 ${r.seats} seats</p>
+<div class="price">${r.fare} ETB</div>
+<p>ሹፌር: ${r.driver}</p>
+<p>2% commission example: ${(r.fare*.02).toFixed(2)} ETB</p>
+<a href="tel:${r.phone}"><button class="secondary">ሹፌሩን ደውል</button></a>
+</div>`).join("");
+}
+</script>
+</body>
+</html>
