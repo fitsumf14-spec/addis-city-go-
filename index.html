@@ -20,6 +20,26 @@ header p{margin:8px 0}
 .lang{float:right;padding:8px;border:0;border-radius:8px}
 .hero{padding:24px 18px;background:linear-gradient(130deg,#087a42,#064d31);color:white}
 .hero h1{font-size:29px;margin:5px 0 12px}
+ .hero-heading{
+display:flex;
+align-items:flex-start;
+justify-content:space-between;
+gap:10px;
+}
+.hero-heading h1{
+flex:1;
+min-width:0;
+}
+.menu-container{
+position:relative;
+flex-shrink:0;
+margin:0;
+}
+.menu-toggle{
+width:auto;
+padding:10px 14px;
+font-size:20px;
+}
 .hero p{line-height:1.6}
 main{max-width:700px;margin:auto;padding:16px}
 .card{background:white;border-radius:17px;padding:18px;margin:15px 0;box-shadow:0 4px 15px #0000000c}
@@ -37,32 +57,17 @@ button.full{width:100%;margin-top:16px}
 footer{text-align:center;padding:25px;color:#69766d}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button{flex:1}
-..menu-container{
-position:absolute;
-top:105px;
-right:18px;
-z-index:1000;
-margin:0;
-width:auto;
-}
-.menu-toggle{
-width:auto;
-padding:10px 14px;
-}
-}
-}
-.menu-toggle{
-width:100%;
-text-align:left;
-font-size:18px
-}
-.services{
+...services{
 display:none;
 grid-template-columns:1fr 1fr;
 gap:12px;
 margin-top:10px;
 }
 .services button{
+min-height:75px;
+font-size:15px;
+background:linear-gradient(135deg,#087a42,#064d31);
+}
 min-height:75px;
 font-size:15px;
 background:linear-gradient(135deg,#087a42,#064d31);
@@ -79,13 +84,11 @@ background:linear-gradient(135deg,#087a42,#064d31);
 </header>
 
 <section class="hero">
+<div class="hero-heading">
 <h1 id="heroTitle">የኢትዮጵያ የጉዞ መድረክ</h1>
-<p id="heroText">ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም የሚጓዙበትን መኪና ያስመዝግቡ።</p>
-</section>
 
-<main>
- <div class="menu-container">
-<button class="menu-toggle" onclick="toggleServicesMenu()">☰ አገልግሎቶች</button>
+<div class="menu-container">
+<button class="menu-toggle" onclick="toggleServicesMenu()">☰</button>
 
 <div id="servicesMenu" class="services">
 <button onclick="showSection('search');toggleServicesMenu()">🚕 የከተማ ታክሲ</button>
@@ -95,7 +98,16 @@ background:linear-gradient(135deg,#087a42,#064d31);
 <button onclick="alert('የደህንነት አገልግሎት በልማት ላይ ነው።');toggleServicesMenu()">🆘 የደህንነት እገዛ</button>
 </div>
 </div>
+</div>
+
+<p id="heroText">ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም የሚጓዙበትን መኪና ያስመዝግቡ።</p>
 </section>
+<section class="card">
+<h2 id="allTripsTitle">📋 የተመዘገቡ ጉዞዎች</h2>
+<div id="allTrips"></div>
+</section>
+ 
+<main>
 <nav>
 <button onclick="showSection('search')" id="searchTab">ጉዞ ፈልግ</button>
 <button onclick="showSection('publish')" id="publishTab">ጉዞ አስመዝግብ</button>
@@ -103,7 +115,7 @@ background:linear-gradient(135deg,#087a42,#064d31);
 
 <section id="searchSection" class="card">
 <h2 id="searchTitle">🔎 ጉዞ ፈልግ</h2>
-<label id="fromLabel">ከየት?</label>
+<label id="fromel">ከየት?</label>
 <select id="searchFrom">
 <option value="">ከተማ ምረጥ</option>
 <option>አዲስ አበባ</option><option>አዳማ</option>
@@ -183,6 +195,14 @@ menu.style.display=menu.style.display==="grid"?"none":"grid";
 }
 document.getElementById("searchSection").style.display=which==="search"?"block":"none";
 document.getElementById("publishSection").style.display=which==="publish"?"block":"none";
+}function toggleServicesMenu(){
+let menu=document.getElementById("servicesMenu");
+menu.style.display=menu.style.display==="grid"?"none":"grid";
+}
+
+function showSection(which){
+document.getElementById("searchSection").style.display=which==="search"?"block":"none";
+document.getElementById("publishSection").style.display=which==="publish"?"block":"none";
 }
 
 function publishTrip(){
@@ -259,7 +279,7 @@ searchButton:["Search trips","ጉዞ ፈልግ"],
 publishTitle:["🚘 Publish a trip","🚘 ጉዞ አስመዝግብ"],
 nameLabel:["Full name","ሙሉ ስም"],
 phoneLabel:["Phone number","ስልክ ቁጥር"],
-originLabel:["Origin city","መነሻ ከተማ"],
+originLabel:["Orgin city","መነሻ ከተማ"],
 destinationLabel:["Destination city","መድረሻ ከተማ"],
 tripDateLabel:["Travel date","የጉዞ ቀን"],
 seatsLabel:["Available seats","የመቀመጫ ብዛት"],
