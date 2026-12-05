@@ -37,6 +37,17 @@ button.full{width:100%;margin-top:16px}
 footer{text-align:center;padding:25px;color:#69766d}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button{flex:1}
+ .services{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.services button{
+min-height:85px;
+font-size:16px;
+background:linear-gradient(135deg,#087a42,#064d31);
+box-shadow:0 4px 10px #00000018;
+}
 </style>
 </head>
 <body>
@@ -53,6 +64,17 @@ nav button{flex:1}
 </section>
 
 <main>
+ <section class="card">
+<h2>🚀 የCITY GO ADDIS አገልግሎቶች</h2>
+
+<div class="services">
+<button onclick="showSection('search')">🚕 የከተማ ታክሲ</button>
+<button onclick="showSection('search')">🚘 ከከተማ ወደ ከተማ</button>
+<button onclick="showSection('search')">🤝 የጋራ ጉዞ</button>
+<button onclick="showSection('publish')">📦 ዕቃ ማጓጓዝ</button>
+<button onclick="alert('የደህንነት አገልግሎት በልማት ላይ ነው።')">🆘 የደህንነት እገዛ</button>
+</div>
+</section>
 <nav>
 <button onclick="showSection('search')" id="searchTab">ጉዞ ፈልግ</button>
 <button onclick="showSection('publish')" id="publishTab">ጉዞ አስመዝግብ</button>
