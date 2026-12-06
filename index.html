@@ -222,7 +222,32 @@ menu.style.display=menu.style.display==="grid"?"none":"grid";
 document.getElementById("searchSection").style.display=which==="search"?"block":"none";
 document.getElementById("publishSection").style.display=which==="publish"?"block":"none";
 }
+function getMyLocation(){
+if(!navigator.geolocation){
+document.getElementById("locationStatus").textContent="GPS በዚህ አሳሽ አይደገፍም።";
+return;
+}
 
+document.getElementById("locationStatus").textContent="ቦታዎን በማግኘት ላይ...";
+
+navigator.geolocation.getCurrentPosition(
+function(position){
+let lat=position.coords.latitude;
+let lon=position.coords.longitude;
+
+document.getElementById("pickupAddress").value=
+lat.toFixed(6)+", "+lon.toFixed(6);
+
+document.getElementById("locationStatus").textContent=
+"የGPS ቦታዎ ተገኝቷል።";
+},
+function(error){
+document.getElementById("locationStatus").textContent=
+"ቦታዎን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
+},
+{enableHighAccuracy:true,timeout:15000}
+);
+}
 function publishTrip(){
 let name=document.getElementById("driverName").value.trim();
 let phone=document.getElementById("driverPhone").value.trim();
