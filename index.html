@@ -130,6 +130,15 @@ background:linear-gradient(135deg,#087a42,#064d31);
 <option>ድሬዳዋ</option><option>ጅማ</option>
 <option>ደሴ</option><option>ወላይታ ሶዶ</option>
 </select>
+<div class="location-box">
+  <label>📍 የመነሻ ትክክለኛ አድራሻ</label>
+  <input type="text" id="pickupAddress" placeholder="የመነሻ አድራሻ ያስገቡ">
+  <button type="button" onclick="getMyLocation()">📍 GPS ቦታዬን አግኝ</button>
+  <p id="locationStatus"></p>
+
+  <label>🏁 የመድረሻ ትክክለኛ አድራሻ</label>
+  <input type="text" id="destinationAddress" placeholder="የመድረሻ አድራሻ ያስገቡ">
+</div>
 <label id="toLabel">ወዴት?</label>
 <select id="searchTo">
 <option value="">ከተማ ምረጥ</option>
