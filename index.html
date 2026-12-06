@@ -138,6 +138,8 @@ background:linear-gradient(135deg,#087a42,#064d31);
 
   <label>🏁 የመድረሻ ትክክለኛ አድራሻ</label>
   <input type="text" id="destinationAddress" placeholder="የመድረሻ አድራሻ ያስገቡ">
+<button type="button" onclick="getDestinationLocation()">🏁 የመድረሻ GPS አግኝ</button>
+<p id="destinationLocationStatus"></p>
 </div>
 <label id="toLabel">ወዴት?</label>
 <select id="searchTo">
@@ -244,6 +246,31 @@ document.getElementById("locationStatus").textContent=
 function(error){
 document.getElementById("locationStatus").textContent=
 "ቦታዎን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
+},
+{enableHighAccuracy:true,timeout:15000}
+);
+}function getDestinationLocation(){
+if(!navigator.geolocation){
+document.getElementById("destinationLocationStatus").textContent="GPS በዚህ አሳሽ አይደገፍም።";
+return;
+}
+
+document.getElementById("destinationLocationStatus").textContent="የመድረሻ ቦታን በማግኘት ላይ...";
+
+navigator.geolocation.getCurrentPosition(
+function(position){
+let lat=position.coords.latitude;
+let lon=position.coords.longitude;
+
+document.getElementById("destinationAddress").value=
+lat.toFixed(6)+", "+lon.toFixed(6);
+
+document.getElementById("destinationLocationStatus").textContent=
+"የመድረሻ GPS ቦታ ተገኝቷል።";
+},
+function(error){
+document.getElementById("destinationLocationStatus").textContent=
+"ቦታውን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
 },
 {enableHighAccuracy:true,timeout:15000}
 );
