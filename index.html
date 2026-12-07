@@ -206,167 +206,193 @@ background:linear-gradient(135deg,#087a42,#064d31);
 </footer>
 
 <script>
-let trips=JSON.parse(localStorage.getItem("addisTrips")||"[]");
-let english=false;
+let trips = JSON.parse(localStorage.getItem("addisTrips") || "[]");
+let english = false;
 
-}function toggleServicesMenu(){
-let menu=document.getElementById("servicesMenu");
-menu.style.display=menu.style.display==="grid"?"none":"grid";
-
-}
-document.getElementById("searchSection").style.display=which==="search"?"block":"none";
-document.getElementById("publishSection").style.display=which==="publish"?"block":"none";
-}function toggleServicesMenu(){
-let 
-letfunction toggleServicesMenu(){
-let menu=document.getElementById("servicesMenu");
-menu.style.display=menu.style.display==="grid"?"none":"grid";
-} menu=document.getElementById("servicesMenu");
-menu.style.display=menu.style.display==="grid"?"none":"grid";
-}
-document.getElementById("searchSection").style.display=which==="search"?"block":"none";
-document.getElementById("publishSection").style.display=which==="publish"?"block":"none";
-}
-function getMyLocation(){
-if(!navigator.geolocation){
-document.getElementById("locationStatus").textContent="GPS በዚህ አሳሽ አይደገፍም።";
-return;
+function toggleServicesMenu() {
+  let menu = document.getElementById("servicesMenu");
+  menu.style.display = menu.style.display === "grid" ? "none" : "grid";
 }
 
-document.getElementById("locationStatus").textContent="ቦታዎን በማግኘት ላይ...";
-
-navigator.geolocation.getCurrentPosition(
-function(position){
-let lat=position.coords.latitude;
-let lon=position.coords.longitude;
-
-document.getElementById("pickupAddress").value=
-lat.toFixed(6)+", "+lon.toFixed(6);
-
-document.getElementById("locationStatus").textContent=
-"የGPS ቦታዎ ተገኝቷል።";
-},
-function(error){
-document.getElementById("locationStatus").textContent=
-"ቦታዎን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
-},
-{enableHighAccuracy:true,timeout:15000}
-);
-}function getDestinationLocation(){
-if(!navigator.geolocation){
-document.getElementById("destinationLocationStatus").textContent="GPS በዚህ አሳሽ አይደገፍም።";
-return;
+function showSection(which) {
+  document.getElementById("searchSection").style.display =
+    which === "search" ? "block" : "none";
+  document.getElementById("publishSection").style.display =
+    which === "publish" ? "block" : "none";
 }
 
-document.getElementById("destinationLocationStatus").textContent="የመድረሻ ቦታን በማግኘት ላይ...";
+function getMyLocation() {
+  if (!navigator.geolocation) {
+    document.getElementById("locationStatus").textContent =
+      "GPS በዚህ አሳሽ አይደገፍም።";
+    return;
+  }
 
-navigator.geolocation.getCurrentPosition(
-function(position){
-let lat=position.coords.latitude;
-let lon=position.coords.longitude;
+  document.getElementById("locationStatus").textContent =
+    "ቦታዎን በማግኘት ላይ...";
 
-document.getElementById("destinationAddress").value=
-lat.toFixed(6)+", "+lon.toFixed(6);
-
-document.getElementById("destinationLocationStatus").textContent=
-"የመድረሻ GPS ቦታ ተገኝቷል።";
-},
-function(error){
-document.getElementById("destinationLocationStatus").textContent=
-"ቦታውን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
-},
-{enableHighAccuracy:true,timeout:15000}
-);
-}
-function publishTrip(){
-let name=document.getElementById("driverName").value.trim();
-let phone=document.getElementById("driverPhone").value.trim();
-let from=document.getElementById("tripFrom").value;
-let to=document.getElementById("tripTo").value;
-let date=document.getElementById("tripDate").value;
-let seats=Number(document.getElementById("seats").value);
-let fare=Number(document.getElementById("fare").value);
-
-if(!name||!phone||!from||!to||!date||!seats||!fare){
-alert(english?"Please complete all fields.":"እባክዎ ሁሉንም ቦታዎች ይሙሉ።");
-return;
-}
-if(from===to){
-alert(english?"Origin and destination must be different.":"መነሻና መድረሻ የተለያዩ መሆን አለባቸው።");
-return;
-}
-if(new Date(date+"T00:00:00")<new Date(new Date().toDateString())){
-alert(english?"Choose a future date.":"የወደፊት ቀን ይምረጡ።");
-return;
-}
-trips.push({name,phone,from,to,date,seats,fare});
-localStorage.setItem("addisTrips",JSON.stringify(trips));
-alert(english?"Trip published in this demo!":"ጉዞው በሙከራው አፕ ተመዝግቧል!");
-document.getElementById("driverName").value="";
-document.getElementById("driverPhone").value="";
-document.getElementById("seats").value="";
-document.getElementById("fare").value="";
-renderTrips();
-showSection("search");
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+      document.getElementById("pickupAddress").value =
+        lat.toFixed(6) + ", " + lon.toFixed(6);
+      document.getElementById("locationStatus").textContent =
+        "የGPS ቦታዎ ተገኝቷል።";
+    },
+    function() {
+      document.getElementById("locationStatus").textContent =
+        "ቦታዎን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
 }
 
-function tripHTML(t){
-let commission=t.fare*0.02;
-return `<div class="trip">
-<strong>${t.from} ➜ ${t.to}</strong>
-<p>📅 ${t.date} | 👥 ${t.seats} seats</p>
-<p>👤 ${t.name}</p>
-<p class="price">${t.fare.toLocaleString()} ETB / person</p>
-<p class="small">2% demo commission: ${commission.toFixed(2)} ETB per fare</p>
-</div>`;
+function getDestinationLocation() {
+  if (!navigator.geolocation) {
+    document.getElementById("destinationLocationStatus").textContent =
+      "GPS በዚህ አሳሽ አይደገፍም።";
+    return;
+  }
+
+  document.getElementById("destinationLocationStatus").textContent =
+    "የመድረሻ ቦታን በማግኘት ላይ...";
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+      document.getElementById("destinationAddress").value =
+        lat.toFixed(6) + ", " + lon.toFixed(6);
+      document.getElementById("destinationLocationStatus").textContent =
+        "የመድረሻ GPS ቦታ ተገኝቷል።";
+    },
+    function() {
+      document.getElementById("destinationLocationStatus").textContent =
+        "ቦታውን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
 }
 
-function renderTrips(){
-let html=trips.length?trips.map(tripHTML).join(""):(english?"No trips published yet.":"እስካሁን ምንም ጉዞ አልተመዘገበም።");
-document.getElementById("allTrips").innerHTML=html;
+function publishTrip() {
+  let name = document.getElementById("driverName").value.trim();
+  let phone = document.getElementById("driverPhone").value.trim();
+  let from = document.getElementById("tripFrom").value;
+  let to = document.getElementById("tripTo").value;
+  let date = document.getElementById("tripDate").value;
+  let seats = Number(document.getElementById("seats").value);
+  let fare = Number(document.getElementById("fare").value);
+
+  if (!name || !phone || !from || !to || !date || !seats || !fare) {
+    alert(english ? "Please complete all fields." : "እባክዎ ሁሉንም ቦታዎች ይሙሉ።");
+    return;
+  }
+
+  if (from === to) {
+    alert(english ? "Origin and destination must be different." : "መነሻና መድረሻ የተለያዩ መሆን አለባቸው።");
+    return;
+  }
+
+  if (new Date(date + "T00:00:00") < new Date(new Date().toDateString())) {
+    alert(english ? "Choose a future date." : "የወደፊት ቀን ይምረጡ።");
+    return;
+  }
+
+  trips.push({ name, phone, from, to, date, seats, fare });
+  localStorage.setItem("addisTrips", JSON.stringify(trips));
+
+  alert(english ? "Trip published in this demo!" : "ጉዞው በሙከራው አፕ ተመዝግቧል!");
+
+  document.getElementById("driverName").value = "";
+  document.getElementById("driverPhone").value = "";
+  document.getElementById("seats").value = "";
+  document.getElementById("fare").value = "";
+
+  renderTrips();
+  showSection("search");
 }
 
-function searchTrips(){
-let from=document.getElementById("searchFrom").value;
-let to=document.getElementById("searchTo").value;
-let date=document.getElementById("searchDate").value;
-let found=trips.filter(t=>(!from||t.from===from)&&(!to||t.to===to)&&(!date||t.date===date));
-document.getElementById("searchResults").innerHTML="<h3>"+(english?"Search results":"የፍለጋ ውጤት")+"</h3>"+(found.length?found.map(tripHTML).join(""):(english?"No matching trips found.":"የሚፈልጉት ጉዞ አልተገኘም።"));
+function tripHTML(t) {
+  let commission = t.fare * 0.02;
+  return `<div class="trip">
+    <strong>${t.from} ➜ ${t.to}</strong>
+    <p>📅 ${t.date} | 👥 ${t.seats} seats</p>
+    <p>👤 ${t.name}</p>
+    <p class="price">${t.fare.toLocaleString()} ETB / person</p>
+    <p class="small">2% demo commission: ${commission.toFixed(2)} ETB per fare</p>
+  </div>`;
 }
 
-function toggleLanguage(){
-english=!english;
-document.documentElement.lang=english?"en":"am";
-document.getElementById("language").textContent=english?"አማርኛ":"English";
-const words={
-tagline:["Travel easily from city to city","ከከተማ ወደ ከተማ በቀላሉ ይጓዙ"],
-heroTitle:["CITY GO ADDIS","CITY GO ADDIS"],
-heroText:["Find a trip, reserve a seat, or publish your journey.","ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም ጉዞዎን ያስመዝግቡ።"],
-searchTab:["Find a trip","ጉዞ ፈልግ"],
-publishTab:["Publish a trip","ጉዞ አስመዝግብ"],
-searchTitle:["🔎 Find a trip","🔎 ጉዞ ፈልግ"],
-fromLabel:["From?","ከየት?"],
-toLabel:["To?","ወዴት?"],
-dateLabel:["Travel date","የጉዞ ቀን"],
-searchButton:["Search trips","ጉዞ ፈልግ"],
-publishTitle:["🚘 Publish a trip","🚘 ጉዞ አስመዝግብ"],
-nameLabel:["Full name","ሙሉ ስም"],
-phoneLabel:["Phone number","ስልክ ቁጥር"],
-originLabel:["Orgin city","መነሻ ከተማ"],
-destinationLabel:["Destination city","መድረሻ ከተማ"],
-tripDateLabel:["Travel date","የጉዞ ቀን"],
-seatsLabel:["Available seats","የመቀመጫ ብዛት"],
-fareLabel:["Fare per passenger (ETB)","የአንድ ተሳፋሪ ዋጋ (ብር)"],
-publishButton:["Publish trip","ጉዞውን አስመዝግብ"],
-commissionNote:["Platform commission: 2% of completed trip revenue.","የመድረኩ ኮሚሽን፦ 2% ከተጠናቀቀ ጉዞ ገቢ።"],
-allTripsTitle:["📋 Published trips","📋 የተመዘገቡ ጉዞዎች"],
-footerText:["Ethiopia intercity travel platform","የኢትዮጵያ የከተማ ለከተማ ጉዞ መድረክ"]
-};
-for(let id in words)document.getElementById(id).textContent=words[id][english?0:1];
-renderTrips();
+function renderTrips() {
+  let html = trips.length
+    ? trips.map(tripHTML).join("")
+    : (english ? "No trips published yet." : "እስካሁን ምንም ጉዞ አልተመዘገበም።");
+
+  document.querySelectorAll("#allTrips").forEach(function(element) {
+    element.innerHTML = html;
+  });
 }
+
+function searchTrips() {
+  let from = document.getElementById("searchFrom").value;
+  let to = document.getElementById("searchTo").value;
+  let date = document.getElementById("searchDate").value;
+
+  let found = trips.filter(function(t) {
+    return (!from || t.from === from) &&
+           (!to || t.to === to) &&
+           (!date || t.date === date);
+  });
+
+  document.getElementById("searchResults").innerHTML =
+    "<h3>" + (english ? "Search results" : "የፍለጋ ውጤት") + "</h3>" +
+    (found.length
+      ? found.map(tripHTML).join("")
+      : (english ? "No matching trips found." : "የሚፈልጉት ጉዞ አልተገኘም።"));
+}
+
+function toggleLanguage() {
+  english = !english;
+  document.documentElement.lang = english ? "en" : "am";
+  document.getElementById("language").textContent =
+    english ? "አማርኛ" : "English";
+
+  const words = {
+    tagline: ["Travel easily from city to city", "ከከተማ ወደ ከተማ በቀላሉ ይጓዙ"],
+    heroText: ["Find a trip, reserve a seat, or publish your journey.", "ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም ጉዞዎን ያስመዝግቡ።"],
+    searchTab: ["Find a trip", "ጉዞ ፈልግ"],
+    publishTab: ["Publish a trip", "ጉዞ አስመዝግብ"],
+    searchTitle: ["🔎 Find a trip", "🔎 ጉዞ ፈልግ"],
+    fromel: ["From?", "ከየት?"],
+    toLabel: ["To?", "ወዴት?"],
+    dateLabel: ["Travel date", "የጉዞ ቀን"],
+    searchButton: ["Search trips", "ጉዞ ፈልግ"],
+    publishTitle: ["🚘 Publish a trip", "🚘 ጉዞ አስመዝግብ"],
+    nameLabel: ["Full name", "ሙሉ ስም"],
+    phoneLabel: ["Phone number", "ስልክ ቁጥር"],
+    originLabel: ["Origin city", "መነሻ ከተማ"],
+    destinationLabel: ["Destination city", "መድረሻ ከተማ"],
+    tripDateLabel: ["Travel date", "የጉዞ ቀን"],
+    seatsLabel: ["Available seats", "የመቀመጫ ብዛት"],
+    fareLabel: ["Fare per passenger (ETB)", "የአንድ ተሳፋሪ ዋጋ (ብር)"],
+    publishButton: ["Publish trip", "ጉዞውን አስመዝግብ"],
+    commissionNote: ["Platform commission: 2% of completed trip revenue.", "የመድረኩ ኮሚሽን፦ 2% ከተጠናቀቀ ጉዞ ገቢ።"],
+    allTripsTitle: ["📋 Published trips", "📋 የተመዘገቡ ጉዞዎች"],
+    footerText: ["Ethiopia intercity travel platform", "የኢትዮጵያ የከተማ ለከተማ ጉዞ መድረክ"]
+  };
+
+  for (let id in words) {
+    let element = document.getElementById(id);
+    if (element) element.textContent = words[id][english ? 0 : 1];
+  }
+
+  renderTrips();
+}
+
 renderTrips();
 </script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
