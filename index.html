@@ -2,403 +2,281 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#087a42">
-<link rel="apple-touch-icon" href="icon-192.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title> CITY GO ADDIS</title>
+<meta name="theme-color" content="#087a42">
+<title>CITY GO ADDIS</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f3f6f4 url('file_00000000d9e881f49bbad9d268f8580c.png') center/cover fixed no-repeat;
-color:#17251c;
-}
-header{background:#087a42;color:white;padding:22px 18px;border-radius:0 0 25px 25px}
-.brand{font-size:27px;font-weight:900;letter-spacing:1px}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f6f2;color:#17251c}
+header{background:#087a42;color:white;padding:20px;border-radius:0 0 22px 22px}
+.brand{font-size:28px;font-weight:900}
 .brand span{color:#ffd32a}
-header p{margin:8px 0}
-.lang{float:right;padding:8px;border:0;border-radius:8px}
-.hero{padding:24px 18px;background:linear-gradient(130deg,#087a42,#064d31);color:white}
-.hero h1{font-size:29px;margin:5px 0 12px}
- .hero-heading{
-display:flex;
-align-items:flex-start;
-justify-content:flex-start;
-gap:10px;
-}
-.hero-heading h1{
-flex:1;
-min-width:0;
-}
-.menu-container{
-position:relative;
-width:100%;
-margin:0;
-}
-.menu-toggle{
-width:auto;
-padding:10px 14px;
-font-size:20px;
-position:relative;
-z-index:10;
-}
-.hero p{
-line-height:1.6;
-text-align:center;
-margin-top:18px;
-}
-main{max-width:700px;margin:auto;padding:16px}
-.card{background:white;border-radius:17px;padding:18px;margin:15px 0;box-shadow:0 4px 15px #0000000c}
-h2{font-size:20px;margin-top:0;color:#087a42}
+header p{margin-bottom:0}
+.lang{float:right;background:#f2c51a;color:#17251c}
+.hero{background:linear-gradient(130deg,#087a42,#064d31);color:white;padding:24px 18px}
+.hero h1{font-size:25px}
+main{max-width:720px;margin:auto;padding:14px}
+.card{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 15px #0000000c}
+h2{color:#087a42;font-size:20px;margin-top:0}
 label{display:block;font-weight:bold;margin:13px 0 6px}
 input,select{width:100%;padding:13px;border:1px solid #d5ded8;border-radius:10px;font-size:16px;background:white}
-button{border:0;border-radius:10px;padding:13px 17px;background:#087a42;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button.secondary{background:#f2c51a;color:#202820}
+button{border:0;border-radius:10px;padding:13px 16px;background:#087a42;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#f2c51a;color:#17251c}
 button.full{width:100%;margin-top:16px}
-.trip{border:1px solid #e1e9e3;border-radius:12px;padding:14px;margin:12px 0}
-.trip strong{color:#087a42;font-size:18px}
-.trip p{margin:7px 0}
-.price{font-size:20px;font-weight:bold}
-.small{font-size:13px;color:#68756c}
-footer{text-align:center;padding:25px;color:#69766d}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button{flex:1}
-.services{
-display:none;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:10px;
-} 
-.services button{
-min-height:75px;
-font-size:15px;
-background:linear-gradient(135deg,#087a42,#064d31);
-}
+.menu{position:relative}
+.services{display:none;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.services button{min-height:65px}
+.trip{border:1px solid #dce8df;border-radius:12px;padding:13px;margin:12px 0}
+.trip strong{color:#087a42;font-size:18px}
+.price{font-size:20px;font-weight:bold}
+.small{font-size:13px;color:#68756c;line-height:1.5}
+.notice{background:#fff8df;padding:12px;border-radius:10px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#68756c}
+.hidden{display:none}
 </style>
 </head>
 <body>
+
 <header>
-<button class="lang secondary" onclick="toggleLanguage()" id="language">English</button>
-<div class="brand">CITY GO
-<span>ADDIS</span></div>
+<button class="lang" onclick="toggleLanguage()" id="language">English</button>
+<div class="brand">CITY GO <span>ADDIS</span></div>
 <p id="tagline">ከከተማ ወደ ከተማ በቀላሉ ይጓዙ</p>
 </header>
 
 <section class="hero">
-<div class="hero-heading">
-
-HTML
-<div class="menu-container">
-<button class="menu-toggle" onclick="toggleServicesMenu()">☰ አገልግሎቶች</button>
+<div class="menu">
+<button class="secondary" onclick="toggleMenu()">☰ አገልግሎቶች</button>
 <div class="services" id="servicesMenu">
-<button onclick="showSection('search');toggleServicesMenu()">🚕 የከተማ ታክሲ</button>
-<button onclick="showSection('search');toggleServicesMenu()">🚘 ከከተማ ወደ ከተማ</button>
-<button onclick="showSection('search');toggleServicesMenu()">🤝 የጋራ ጉዞ</button>
-<button onclick="showSection('publish');toggleServicesMenu()">📦 ዕቃ ማጓጓዝ</button>
-<button onclick="alert('የደህንነት አገልግሎት በልማት ላይ ነው።');toggleServicesMenu()">🆘 የደህንነት እገዛ</button>
+<button onclick="showSection('search')">🚕 የከተማ ታክሲ</button>
+<button onclick="showSection('search')">🚘 ከከተማ ወደ ከተማ</button>
+<button onclick="showSection('search')">🤝 የጋራ ጉዞ</button>
+<button onclick="showSection('goods')">📦 ዕቃ ማጓጓዝ</button>
+<button onclick="showSection('safety')">🆘 ደህንነት</button>
 </div>
 </div>
-</div>
+<h1 id="heroTitle">የኢትዮጵያ የጉዞ መድረክ</h1>
+<p id="heroText">ጉዞ ይፈልጉ፣ የሚጓዙበትን መኪና ያስመዝግቡ።</p>
+</section>
 
-<p id="heroText">ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም የሚጓዙበትን መኪና ያስመዝግቡ።</p>
-</section>
-<section class="card">
-<h2 id="allTripsTitle">📋 የተመዘገቡ ጉዞዎች</h2>
-<div id="allTrips"></div>
-</section>
- 
 <main>
 <nav>
-<button onclick="showSection('search')" id="searchTab">ጉዞ ፈልግ</button>
-<button onclick="showSection('publish')" id="publishTab">ጉዞ አስመዝግብ</button>
+<button onclick="showSection('search')" id="searchTab">🔎 ጉዞ ፈልግ</button>
+<button onclick="showSection('publish')" id="publishTab">🚘 ጉዞ አስመዝግብ</button>
 </nav>
 
 <section id="searchSection" class="card">
 <h2 id="searchTitle">🔎 ጉዞ ፈልግ</h2>
-<label id="fromel">ከየት?</label>
+
+<label>መነሻ ከተማ</label>
 <select id="searchFrom">
 <option value="">ከተማ ምረጥ</option>
-<option>አዲስ አበባ</option><option>አዳማ</option>
-<option>ሐዋሳ</option><option>ባህር ዳር</option>
-<option>ጎንደር</option><option>መቀሌ</option>
-<option>ድሬዳዋ</option><option>ጅማ</option>
-<option>ደሴ</option><option>ወላይታ ሶዶ</option>
 </select>
-<div class="location-box">
-  <label>📍 የመነሻ ትክክለኛ አድራሻ</label>
-  <input type="text" id="pickupAddress" placeholder="የመነሻ አድራሻ ያስገቡ">
-  <button type="button" onclick="getMyLocation()">📍 GPS ቦታዬን አግኝ</button>
-  <p id="locationStatus"></p>
 
-  <label>🏁 የመድረሻ ትክክለኛ አድራሻ</label>
-  <input type="text" id="destinationAddress" placeholder="የመድረሻ አድራሻ ያስገቡ">
-<button type="button" onclick="getDestinationLocation()">🏁 የመድረሻ GPS አግኝ</button>
-<p id="destinationLocationStatus"></p>
-</div>
-<label id="toLabel">ወዴት?</label>
+<label>መድረሻ ከተማ</label>
 <select id="searchTo">
 <option value="">ከተማ ምረጥ</option>
-<option>አዲስ አበባ</option><option>አዳማ</option>
-<option>ሐዋሳ</option><option>ባህር ዳር</option>
-<option>ጎንደር</option><option>መቀሌ</option>
-<option>ድሬዳዋ</option><option>ጅማ</option>
-<option>ደሴ</option><option>ወላይታ ሶዶ</option>
 </select>
-<label id="dateLabel">የጉዞ ቀን</label>
+
+<label>የጉዞ ቀን</label>
 <input type="date" id="searchDate">
-<button class="full" onclick="searchTrips()" id="searchButton">ጉዞ ፈልግ</button>
+
+<button class="full" onclick="searchTrips()">ጉዞ ፈልግ</button>
 <div id="searchResults"></div>
 </section>
 
-<section id="publishSection" class="card" style="display:none">
-<h2 id="publishTitle">🚘 ጉዞ አስመዝግብ</h2>
-<label id="nameLabel">ሙሉ ስም</label>
+<section id="publishSection" class="card hidden">
+<h2>🚘 ጉዞ አስመዝግብ</h2>
+
+<label>የሾፌር ሙሉ ስም</label>
 <input id="driverName" placeholder="ስምዎን ያስገቡ">
-<label id="phoneLabel">ስልክ ቁጥር</label>
+
+<label>ስልክ ቁጥር</label>
 <input id="driverPhone" type="tel" placeholder="09XXXXXXXX">
-<label id="originLabel">መነሻ ከተማ</label>
-<select id="tripFrom">
-<option value="">ከተማ ምረጥ</option>
-<option>አዲስ አበባ</option><option>አዳማ</option>
-<option>ሐዋሳ</option><option>ባህር ዳር</option>
-<option>ጎንደር</option><option>መቀሌ</option>
-<option>ድሬዳዋ</option><option>ጅማ</option>
-<option>ደሴ</option><option>ወላይታ ሶዶ</option>
-</select>
-<label id="destinationLabel">መድረሻ ከተማ</label>
-<select id="tripTo">
-<option value="">ከተማ ምረጥ</option>
-<option>አዲስ አበባ</option><option>አዳማ</option>
-<option>ሐዋሳ</option><option>ባህር ዳር</option>
-<option>ጎንደር</option><option>መቀሌ</option>
-<option>ድሬዳዋ</option><option>ጅማ</option>
-<option>ደሴ</option><option>ወላይታ ሶዶ</option>
-</select>
-<label id="tripDateLabel">የጉዞ ቀን</label>
+
+<label>መነሻ ከተማ</label>
+<select id="tripFrom"><option value="">ከተማ ምረጥ</option></select>
+
+<label>መድረሻ ከተማ</label>
+<select id="tripTo"><option value="">ከተማ ምረጥ</option></select>
+
+<label>የጉዞ ቀን</label>
 <input type="date" id="tripDate">
-<label id="seatsLabel">የተሳፋሪ መቀመጫ ብዛት</label>
+
+<label>የተሳፋሪ መቀመጫ ብዛት</label>
 <input type="number" id="seats" min="1" max="50" placeholder="ለምሳሌ 4">
-<label id="fareLabel">የአንድ ተሳፋሪ ዋጋ (በብር)</label>
+
+<label>የአንድ ተሳፋሪ ዋጋ (ብር)</label>
 <input type="number" id="fare" min="1" placeholder="ለምሳሌ 500">
-<button class="full" onclick="publishTrip()" id="publishButton">ጉዞውን አስመዝግብ</button>
-<p class="small" id="commissionNote">የመድረኩ ኮሚሽን፦ 2% ከተጠናቀቀ ጉዞ ገቢ።</p>
+
+<button class="full" onclick="publishTrip()">ጉዞውን አስመዝግብ</button>
+<p class="small">ማስታወሻ፦ ይህ የሙከራ ስሪት ነው። ጉዞዎች በዚህ ስልክና አሳሽ ላይ ብቻ ይቀመጣሉ።</p>
+</section>
+
+<section id="goodsSection" class="card hidden">
+<h2>📦 የዕቃ ማጓጓዣ</h2>
+<p class="notice">የዕቃ ማጓጓዣ አገልግሎት በልማት ላይ ነው። በቀጣይ የዕቃ አይነት፣ መነሻ፣ መድረሻና የዋጋ መረጃ የሚሞላበት ቅጽ ይጨመራል።</p>
+</section>
+
+<section id="safetySection" class="card hidden">
+<h2>🆘 የደህንነት እገዛ</h2>
+<p class="notice">ይህ አገልግሎት ገና አልተገነባም። በአደጋ ጊዜ የአካባቢዎን የአደጋ ጊዜ አገልግሎት ያነጋግሩ።</p>
 </section>
 
 <section class="card">
-<h2 id="allTripsTitle">📋 የተመዘገቡ ጉዞዎች</h2>
+<h2>📋 የተመዘገቡ ጉዞዎች</h2>
 <div id="allTrips"></div>
 </section>
+
 </main>
 
 <footer>
 <strong>CITY GO ADDIS 🇪🇹</strong>
-<p id="footerText">የኢትዮጵያ የከተማ ለከተማ ጉዞ መድረክ</p>
+<p>የኢትዮጵያ የከተማ ለከተማ ጉዞ መድረክ</p>
 <p class="small">Demo version – የሙከራ ስሪት</p>
 </footer>
 
 <script>
-let trips = JSON.parse(localStorage.getItem("addisTrips") || "[]");
-let english = false;
+const cities=[
+"አዲስ አበባ","አዳማ","ሐዋሳ","ባህር ዳር",
+"ጎንደር","መቀሌ","ድሬዳዋ","ጅማ",
+"ደሴ","ወላይታ ሶዶ"
+];
 
-function toggleServicesMenu() {
-  let menu = document.getElementById("servicesMenu");
-  menu.style.display = menu.style.display === "grid" ? "none" : "grid";
+function fillCities(id){
+ const select=document.getElementById(id);
+ cities.forEach(city=>{
+  const option=document.createElement("option");
+  option.value=city;
+  option.textContent=city;
+  select.appendChild(option);
+ });
+}
+["searchFrom","searchTo","tripFrom","tripTo"].forEach(fillCities);
+
+let trips=[];
+try{
+ trips=JSON.parse(localStorage.getItem("addisTrips")||"[]");
+ if(!Array.isArray(trips))trips=[];
+}catch(e){trips=[];}
+
+function toggleMenu(){
+ const menu=document.getElementById("servicesMenu");
+ menu.style.display=menu.style.display==="grid"?"none":"grid";
 }
 
-function showSection(which) {
-  document.getElementById("searchSection").style.display =
-    which === "search" ? "block" : "none";
-  document.getElementById("publishSection").style.display =
-    which === "publish" ? "block" : "none";
+function showSection(name){
+ ["search","publish","goods","safety"].forEach(section=>{
+  document.getElementById(section+"Section").classList.toggle("hidden",section!==name);
+ });
+ document.getElementById("servicesMenu").style.display="none";
+ window.scrollTo({top:document.getElementById(name+"Section").offsetTop-20,behavior:"smooth"});
 }
 
-function getMyLocation() {
-  if (!navigator.geolocation) {
-    document.getElementById("locationStatus").textContent =
-      "GPS በዚህ አሳሽ አይደገፍም።";
-    return;
-  }
-
-  document.getElementById("locationStatus").textContent =
-    "ቦታዎን በማግኘት ላይ...";
-
-  navigator.geolocation.getCurrentPosition(
-    function(position) {
-      let lat = position.coords.latitude;
-      let lon = position.coords.longitude;
-      document.getElementById("pickupAddress").value =
-        lat.toFixed(6) + ", " + lon.toFixed(6);
-      document.getElementById("locationStatus").textContent =
-        "የGPS ቦታዎ ተገኝቷል።";
-    },
-    function() {
-      document.getElementById("locationStatus").textContent =
-        "ቦታዎን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
-    },
-    { enableHighAccuracy: true, timeout: 15000 }
-  );
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
 
-function getDestinationLocation() {
-  if (!navigator.geolocation) {
-    document.getElementById("destinationLocationStatus").textContent =
-      "GPS በዚህ አሳሽ አይደገፍም።";
-    return;
-  }
-
-  document.getElementById("destinationLocationStatus").textContent =
-    "የመድረሻ ቦታን በማግኘት ላይ...";
-
-  navigator.geolocation.getCurrentPosition(
-    function(position) {
-      let lat = position.coords.latitude;
-      let lon = position.coords.longitude;
-      document.getElementById("destinationAddress").value =
-        lat.toFixed(6) + ", " + lon.toFixed(6);
-      document.getElementById("destinationLocationStatus").textContent =
-        "የመድረሻ GPS ቦታ ተገኝቷል።";
-    },
-    function() {
-      document.getElementById("destinationLocationStatus").textContent =
-        "ቦታውን ማግኘት አልተቻለም። GPS ያብሩና ፈቃድ ይስጡ።";
-    },
-    { enableHighAccuracy: true, timeout: 15000 }
-  );
+function tripHTML(t){
+ return `<div class="trip">
+ <strong>${escapeHTML(t.from)} ➜ ${escapeHTML(t.to)}</strong>
+ <p>📅 ${escapeHTML(t.date)} | 👥 ${escapeHTML(t.seats)} መቀመጫ</p>
+ <p>👤 ${escapeHTML(t.name)}</p>
+ <p class="price">${Number(t.fare).toLocaleString()} ብር / ተሳፋሪ</p>
+ <p>📞 <a href="tel:${encodeURIComponent(t.phone)}">${escapeHTML(t.phone)}</a></p>
+ </div>`;
 }
 
-function publishTrip() {
-  let name = document.getElementById("driverName").value.trim();
-  let phone = document.getElementById("driverPhone").value.trim();
-  let from = document.getElementById("tripFrom").value;
-  let to = document.getElementById("tripTo").value;
-  let date = document.getElementById("tripDate").value;
-  let seats = Number(document.getElementById("seats").value);
-  let fare = Number(document.getElementById("fare").value);
-
-  if (!name || !phone || !from || !to || !date || !seats || !fare) {
-    alert(english ? "Please complete all fields." : "እባክዎ ሁሉንም ቦታዎች ይሙሉ።");
-    return;
-  }
-
-  if (from === to) {
-    alert(english ? "Origin and destination must be different." : "መነሻና መድረሻ የተለያዩ መሆን አለባቸው።");
-    return;
-  }
-
-  if (new Date(date + "T00:00:00") < new Date(new Date().toDateString())) {
-    alert(english ? "Choose a future date." : "የወደፊት ቀን ይምረጡ።");
-    return;
-  }
-
-  trips.push({ name, phone, from, to, date, seats, fare });
-  localStorage.setItem("addisTrips", JSON.stringify(trips));
-
-  alert(english ? "Trip published in this demo!" : "ጉዞው በሙከራው አፕ ተመዝግቧል!");
-
-  document.getElementById("driverName").value = "";
-  document.getElementById("driverPhone").value = "";
-  document.getElementById("seats").value = "";
-  document.getElementById("fare").value = "";
-
-  renderTrips();
-  showSection("search");
+function renderTrips(){
+ const html=trips.length
+ ?trips.map(tripHTML).join("")
+ :"እስካሁን ምንም ጉዞ አልተመዘገበም።";
+ document.getElementById("allTrips").innerHTML=html;
 }
 
-function tripHTML(t) {
-  let commission = t.fare * 0.02;
-  return `<div class="trip">
-    <strong>${t.from} ➜ ${t.to}</strong>
-    <p>📅 ${t.date} | 👥 ${t.seats} seats</p>
-    <p>👤 ${t.name}</p>
-    <p class="price">${t.fare.toLocaleString()} ETB / person</p>
-    <p class="small">2% demo commission: ${commission.toFixed(2)} ETB per fare</p>
-  </div>`;
+function publishTrip(){
+ const name=document.getElementById("driverName").value.trim();
+ const phone=document.getElementById("driverPhone").value.trim();
+ const from=document.getElementById("tripFrom").value;
+ const to=document.getElementById("tripTo").value;
+ const date=document.getElementById("tripDate").value;
+ const seats=Number(document.getElementById("seats").value);
+ const fare=Number(document.getElementById("fare").value);
+
+ if(!name||!phone||!from||!to||!date||!seats||!fare){
+  alert("እባክዎ ሁሉንም ቦታዎች ይሙሉ።");
+  return;
+ }
+ if(from===to){
+  alert("መነሻና መድረሻ የተለያዩ መሆን አለባቸው።");
+  return;
+ }
+ if(new Date(date+"T00:00:00")<new Date(new Date().toDateString())){
+  alert("የወደፊት ቀን ይምረጡ።");
+  return;
+ }
+ if(!/^[0-9+()\-\s]{7,20}$/.test(phone)){
+  alert("ትክክለኛ ስልክ ቁጥር ያስገቡ።");
+  return;
+ }
+
+ trips.push({name,phone,from,to,date,seats,fare});
+ try{
+  localStorage.setItem("addisTrips",JSON.stringify(trips));
+ }catch(e){
+  alert("መረጃውን ማስቀመጥ አልተቻለም።");
+  trips.pop();
+  return;
+ }
+
+ alert("ጉዞው በሙከራው አፕ ተመዝግቧል!");
+ ["driverName","driverPhone","seats","fare"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ renderTrips();
+ showSection("search");
 }
 
-function renderTrips() {
-  let html = trips.length
-    ? trips.map(tripHTML).join("")
-    : (english ? "No trips published yet." : "እስካሁን ምንም ጉዞ አልተመዘገበም።");
+function searchTrips(){
+ const from=document.getElementById("searchFrom").value;
+ const to=document.getElementById("searchTo").value;
+ const date=document.getElementById("searchDate").value;
 
-  document.querySelectorAll("#allTrips").forEach(function(element) {
-    element.innerHTML = html;
-  });
+ if(from&&to&&from===to){
+  alert("መነሻና መድረሻ የተለያዩ ይሁኑ።");
+  return;
+ }
+
+ const found=trips.filter(t=>
+  (!from||t.from===from)&&
+  (!to||t.to===to)&&
+  (!date||t.date===date)
+ );
+
+ document.getElementById("searchResults").innerHTML=
+ "<h3>የፍለጋ ውጤት</h3>"+
+ (found.length?found.map(tripHTML).join(""):"የሚፈልጉት ጉዞ አልተገኘም።");
 }
 
-function searchTrips() {
-  let from = document.getElementById("searchFrom").value;
-  let to = document.getElementById("searchTo").value;
-  let date = document.getElementById("searchDate").value;
-
-  let found = trips.filter(function(t) {
-    return (!from || t.from === from) &&
-           (!to || t.to === to) &&
-           (!date || t.date === date);
-  });
-
-  document.getElementById("searchResults").innerHTML =
-    "<h3>" + (english ? "Search results" : "የፍለጋ ውጤት") + "</h3>" +
-    (found.length
-      ? found.map(tripHTML).join("")
-      : (english ? "No matching trips found." : "የሚፈልጉት ጉዞ አልተገኘም።"));
+let english=false;
+function toggleLanguage(){
+ english=!english;
+ document.getElementById("language").textContent=english?"አማርኛ":"English";
+ document.getElementById("tagline").textContent=english
+ ?"Travel easily from city to city":"ከከተማ ወደ ከተማ በቀላሉ ይጓዙ";
+ document.getElementById("heroTitle").textContent=english
+ ?"Ethiopia Travel Platform":"የኢትዮጵያ የጉዞ መድረክ";
+ document.getElementById("heroText").textContent=english
+ ?"Find a trip or publish your journey.":"ጉዞ ይፈልጉ፣ የሚጓዙበትን መኪና ያስመዝግቡ።";
+ document.getElementById("searchTab").textContent=english?"Find a trip":"🔎 ጉዞ ፈልግ";
+ document.getElementById("publishTab").textContent=english?"Publish a trip":"🚘 ጉዞ አስመዝግብ";
+ document.getElementById("searchTitle").textContent=english?"🔎 Find a trip":"🔎 ጉዞ ፈልግ";
 }
-
-function toggleLanguage() {
-  english = !english;
-  document.documentElement.lang = english ? "en" : "am";
-  document.getElementById("language").textContent =
-    english ? "አማርኛ" : "English";
-
-  const words = {
-    tagline: ["Travel easily from city to city", "ከከተማ ወደ ከተማ በቀላሉ ይጓዙ"],
-    heroText: ["Find a trip, reserve a seat, or publish your journey.", "ጉዞዎን ይፈልጉ፣ ቦታ ይያዙ፣ ወይም ጉዞዎን ያስመዝግቡ።"],
-    searchTab: ["Find a trip", "ጉዞ ፈልግ"],
-    publishTab: ["Publish a trip", "ጉዞ አስመዝግብ"],
-    searchTitle: ["🔎 Find a trip", "🔎 ጉዞ ፈልግ"],
-    fromel: ["From?", "ከየት?"],
-    toLabel: ["To?", "ወዴት?"],
-    dateLabel: ["Travel date", "የጉዞ ቀን"],
-    searchButton: ["Search trips", "ጉዞ ፈልግ"],
-    publishTitle: ["🚘 Publish a trip", "🚘 ጉዞ አስመዝግብ"],
-    nameLabel: ["Full name", "ሙሉ ስም"],
-    phoneLabel: ["Phone number", "ስልክ ቁጥር"],
-    originLabel: ["Origin city", "መነሻ ከተማ"],
-    destinationLabel: ["Destination city", "መድረሻ ከተማ"],
-    tripDateLabel: ["Travel date", "የጉዞ ቀን"],
-    seatsLabel: ["Available seats", "የመቀመጫ ብዛት"],
-    fareLabel: ["Fare per passenger (ETB)", "የአንድ ተሳፋሪ ዋጋ (ብር)"],
-    publishButton: ["Publish trip", "ጉዞውን አስመዝግብ"],
-    commissionNote: ["Platform commission: 2% of completed trip revenue.", "የመድረኩ ኮሚሽን፦ 2% ከተጠናቀቀ ጉዞ ገቢ።"],
-    allTripsTitle: ["📋 Published trips", "📋 የተመዘገቡ ጉዞዎች"],
-    footerText: ["Ethiopia intercity travel platform", "የኢትዮጵያ የከተማ ለከተማ ጉዞ መድረክ"]
-  };
-
-  for (let id in words) {
-    let element = document.getElementById(id);
-    if (element) element.textContent = words[id][english ? 0 : 1];
-  }
-
-  renderTrips();
-}
-
 renderTrips();
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(function () {
-        console.log("CITY GO ADDIS service worker registered");
-      })
-      .catch(function (error) {
-        console.error("Service worker registration failed:", error);
-      });
-  });
-}
 </script>
 </body>
 </html>
