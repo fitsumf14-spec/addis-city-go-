@@ -118,8 +118,24 @@ footer{text-align:center;padding:25px;color:#68756c}
 <label>ስልክ ቁጥር</label>
 <input id="driverPhone" type="tel" placeholder="09XXXXXXXX">
 
-<label>መነሻ ከተማ</label>
-<select id="tripFrom"><option value="">ከተማ ምረጥ</option></select>
+<label>📍 የሹፌሩ አሁን ያለበት አካባቢ</label>
+<select id="driverArea">
+<option value="">አካባቢ ምረጥ</option>
+<option>ቃሊቲ</option>
+<option>ሽሮ ሜዳ</option>
+<option>መርካቶ</option>
+<option>ቦሌ</option>
+<option>ሳር ቤት</option>
+<option>መገናኛ</option>
+<option>ፒያሳ</option>
+<option>አያት</option>
+<option>ሌላ</option>
+</select>
+
+<button type="button" onclick="getDriverLocation()">
+📍 GPS ቦታዬን አውቅ
+</button>
+<p id="gpsStatus" class="small">GPS ወይም የአካባቢ ምርጫ ይጠቀሙ።</p>
 
 <label>መድረሻ ከተማ</label>
 <select id="tripTo"><option value="">ከተማ ምረጥ</option></select>
