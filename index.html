@@ -31,6 +31,28 @@ nav button{flex:1}
 .services button{min-height:65px}
 .trip{border:1px solid #dce8df;border-radius:12px;padding:13px;margin:12px 0}
 .trip strong{color:#087a42;font-size:18px}
+.trip-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:12px;
+}
+.trip-actions button{
+ flex:1;
+ min-width:130px;
+}
+.arrived{
+ background:#e5f6eb;
+ color:#087a42;
+ padding:9px;
+ border-radius:9px;
+ font-weight:bold;
+}
+button:disabled{
+ background:#aab5ad;
+ color:white;
+ cursor:not-allowed;
+}
 .price{font-size:20px;font-weight:bold}
 .small{font-size:13px;color:#68756c;line-height:1.5}
 .notice{background:#fff8df;padding:12px;border-radius:10px;line-height:1.6}
@@ -196,6 +218,17 @@ function renderTrips(){
  ?trips.map(tripHTML).join("")
  :"እስካሁን ምንም ጉዞ አልተመዘገበም።";
  document.getElementById("allTrips").innerHTML=html;
+}
+function markArrived(phone){
+ const trip=trips.find(t=>t.phone===phone);
+ if(!trip){
+  alert("ጉዞው አልተገኘም።");
+  return;
+ }
+ trip.arrived=true;
+ localStorage.setItem("addisTrips",JSON.stringify(trips));
+ renderTrips();
+ alert("የደረሻሁ ማሳወቂያ ተመዝግቧል።");
 }
 
 function publishTrip(){
