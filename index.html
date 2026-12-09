@@ -365,8 +365,9 @@ function searchTrips(){
  const found=trips.filter(t=>
   (!from||t.from===from)&&
   (!to||t.to===to)&&
-  (!date||t.date===date)
- );
+  (!date||t.date===date)&&
+  (!area||t.area===area)
+  );
 
  document.getElementById("searchResults").innerHTML=
  "<h3>የፍለጋ ውጤት</h3>"+
