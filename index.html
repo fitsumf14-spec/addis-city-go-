@@ -299,10 +299,6 @@ if(!area){
  return;
 }
 
-if(driverLatitude===null || driverLongitude===null){
- alert("እባክዎ GPS ቦታዎን ያውቁ ወይም GPS ካልሰራ አካባቢዎን ይምረጡ።");
- return;
-}
 
  if(!name||!phone||!from||!to||!date||!seats||!fare){
   alert("እባክዎ ሁሉንም ቦታዎች ይሙሉ።");
@@ -321,7 +317,12 @@ if(driverLatitude===null || driverLongitude===null){
   return;
  }
 
- trips.push({name,phone,from,to,date,seats,fare});
+trips.push({
+ name,phone,from,to,date,seats,fare,
+ area,
+ latitude:driverLatitude,
+ longitude:driverLongitude
+});
  try{
   localStorage.setItem("addisTrips",JSON.stringify(trips));
  }catch(e){
