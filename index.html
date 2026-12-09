@@ -209,7 +209,10 @@ function fillCities(id){
   select.appendChild(option);
  });
 }
-["searchFrom","searchTo","tripFrom","tripTo"].forEach(fillCities);
+["searchFrom","searchTo","tripFrom","tripTo"].forEach(id=>{
+ const select=document.getElementById(id);
+ if(select) fillCities(id);
+});
 
 let trips=[];
 try{
