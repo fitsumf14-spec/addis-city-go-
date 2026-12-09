@@ -203,15 +203,26 @@ function escapeHTML(value){
  }[char]));
 }
 
+
 function tripHTML(t){
+ const arrived=t.arrived
+ ?'<p class="arrived">✅ ሾፌሩ ደርሷል!</p>'
+ :'';
+
  return `<div class="trip">
  <strong>${escapeHTML(t.from)} ➜ ${escapeHTML(t.to)}</strong>
  <p>📅 ${escapeHTML(t.date)} | 👥 ${escapeHTML(t.seats)} መቀመጫ</p>
  <p>👤 ${escapeHTML(t.name)}</p>
  <p class="price">${Number(t.fare).toLocaleString()} ብር / ተሳፋሪ</p>
  <p>📞 <a href="tel:${encodeURIComponent(t.phone)}">${escapeHTML(t.phone)}</a></p>
+ ${arrived}
+ <div class="trip-actions">
+ <button onclick="markArrived('${escapeHTML(t.phone)}')">📍 ደርሻለሁ</button>
+ <button disabled>📞 የግል ጥሪ (በልማት ላይ)</button>
+ </div>
  </div>`;
 }
+
 
 function renderTrips(){
  const html=trips.length
