@@ -291,6 +291,18 @@ function publishTrip(){
  const date=document.getElementById("tripDate").value;
  const seats=Number(document.getElementById("seats").value);
  const fare=Number(document.getElementById("fare").value);
+ JavaScript
+const area=document.getElementById("driverArea").value;
+
+if(!area){
+ alert("እባክዎ የአሁኑን አካባቢ ይምረጡ።");
+ return;
+}
+
+if(driverLatitude===null || driverLongitude===null){
+ alert("እባክዎ GPS ቦታዎን ያውቁ ወይም GPS ካልሰራ አካባቢዎን ይምረጡ።");
+ return;
+}
 
  if(!name||!phone||!from||!to||!date||!seats||!fare){
   alert("እባክዎ ሁሉንም ቦታዎች ይሙሉ።");
