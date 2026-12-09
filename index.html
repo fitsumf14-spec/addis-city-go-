@@ -238,7 +238,32 @@ function tripHTML(t){
  </div>
  </div>`;
 }
+JavaScript
+let driverLatitude = null;
+let driverLongitude = null;
 
+function getDriverLocation(){
+ const status = document.getElementById("gpsStatus");
+
+ if(!navigator.geolocation){
+  status.textContent = "ይህ አሳሽ GPS አይደግፍም።";
+  return;
+ }
+
+ status.textContent = "📍 GPS ቦታዎን በመፈለግ ላይ...";
+
+ navigator.geolocation.getCurrentPosition(
+  position => {
+   driverLatitude = position.coords.latitude;
+   driverLongitude = position.coords.longitude;
+   status.textContent = "✅ GPS ቦታዎ ተገኝቷል።";
+  },
+  error => {
+   status.textContent = "GPS አልተሳካም። አካባቢዎን በእጅ ይምረጡ።";
+  },
+  {enableHighAccuracy:true, timeout:15000}
+ );
+}
 
 function renderTrips(){
  const html=trips.length
