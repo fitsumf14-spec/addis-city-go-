@@ -26,7 +26,6 @@ const $=id=>document.getElementById(id);let db,user=null,passengerPos=null,drive
 for(const id of ['pickup','destination'])areas.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;$(id).appendChild(o)});
 function notice(m,bad=false){$('notice').textContent=m;$('notice').className='status'+(bad?' error':'')}
 function km(a,b){const r=x=>x*Math.PI/180,dLat=r(b.lat-a.lat),dLon=r(b.lng-a.lng),x=Math.sin(dLat/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
-JavaScript
 function showNearby(list){
   const box=$('nearbyDrivers');
 
