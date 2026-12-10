@@ -29,7 +29,86 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, collection, addDoc, doc, setDoc, onSnapshot, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyD0EO90MJlbq0lyeD431UykvnLDNfRgyL8',authDomain:'citgo-go-addis.firebaseapp.com',projectId:'citgo-go-addis',storageBucket:'citgo-go-addis.firebasestorage.app',messagingSenderId:'23789766715',appId:'1:23789766715:web:1e0337224ba315692fb41e',measurementId:'G-4D2M9VBXFL'};
-const areas=['ሽሮ ሜዳ','አራት ኪሎ','ስድስት ኪሎ','ፒያሳ','መርካቶ','ለገሃር','ሜክሲኮ','ቦሌ','ቦሌ አየር ማረፊያ','መገናኛ','ካዛንቺስ','ሳር ቤት','ላፍቶ','ገርጂ','ሲኤምሲ','አያት','ጃክሮስ','ሀያ ሁለት','ቃሊቲ','ኮልፌ','ጎፋ','አቃቂ','ሰሚት','ኮተቤ','ፈረንሳይ'];
+JavaScript
+const areas=[
+'ጉለሌ — ሽሮ ሜዳ',
+'ጉለሌ — እንጦጦ',
+'ጉለሌ — አዲሱ ገበያ',
+'ጉለሌ — አውሬ',
+'ጉለሌ — 18 ማዞሪያ',
+'ጉለሌ — ሰሜን ሆቴል',
+
+'አራዳ — ፒያሳ',
+'አራዳ — አራት ኪሎ',
+'አራዳ — ስድስት ኪሎ',
+'አራዳ — ጊዮርጊስ',
+'አራዳ — ራስ መኮንን',
+'አራዳ — ታውን ሆቴል',
+
+'አዲስ ከተማ — መርካቶ',
+'አዲስ ከተማ — አትክልት ተራ',
+'አዲስ ከተማ — ጎጃም በረንዳ',
+'አዲስ ከተማ — ሰባተኛ',
+'አዲስ ከተማ — አውቶቡስ ተራ',
+'አዲስ ከተማ — ተክለሃይማኖት',
+
+'ቦሌ — ቦሌ',
+'ቦሌ — ቦሌ አየር ማረፊያ',
+'ቦሌ — ቦሌ ሚካኤል',
+'ቦሌ — ገርጂ',
+'ቦሌ — አትላስ',
+'ቦሌ — ኦሎምፒያ',
+'ቦሌ — ኤድና ሞል',
+'ቦሌ — ሩዋንዳ',
+'ቦሌ — ጓሮ',
+
+'የካ — መገናኛ',
+'የካ — ኮተቤ',
+'የካ — ሀያ ሁለት',
+'የካ — ጉርድ ሾላ',
+'የካ — ሰላሌ ሚህረት',
+'የካ — ሰሚት',
+
+'ለሚ ኩራ — ሲኤምሲ',
+'ለሚ ኩራ — አያት',
+'ለሚ ኩራ — ጃክሮስ',
+'ለሚ ኩራ — ቦሌ አራብሳ',
+'ለሚ ኩራ — ሰሚት',
+'ለሚ ኩራ — ጎሮ',
+
+'ቂርቆስ — ካዛንቺስ',
+'ቂርቆስ — ሜስቀል ፍላወር',
+'ቂርቆስ — ኡራኤል',
+'ቂርቆስ — ባምቢስ',
+'ቂርቆስ — ስታዲየም',
+'ቂርቆስ — ወሎ ሰፈር',
+
+'ልደታ — ሜክሲኮ',
+'ልደታ — ለገሃር',
+'ልደታ — ሳር ቤት',
+'ልደታ — ልደታ',
+'ልደታ — ላንቻ',
+
+'ንፋስ ስልክ ላፍቶ — ላፍቶ',
+'ንፋስ ስልክ ላፍቶ — ጅሞ',
+'ንፋስ ስልክ ላፍቶ — መካኒሳ',
+'ንፋስ ስልክ ላፍቶ — ጎፋ',
+'ንፋስ ስልክ ላፍቶ — ኬራ',
+'ንፋስ ስልክ ላፍቶ — ቡልቡላ',
+
+'ኮልፌ ቀራንዮ — አስኮ',
+'ኮልፌ ቀራንዮ — ቤቴል',
+'ኮልፌ ቀራንዮ — አየር ጤና',
+'ኮልፌ ቀራንዮ — ኮልፌ',
+'ኮልፌ ቀራንዮ — ቶር ሀይሎች',
+'ኮልፌ ቀራንዮ — ዊንጌት',
+
+'አቃቂ ቃሊቲ — ሳሪስ',
+'አቃቂ ቃሊቲ — ቃሊቲ',
+'አቃቂ ቃሊቲ — አቃቂ',
+'አቃቂ ቃሊቲ — ቱሉ ዲምቱ',
+'አቃቂ ቃሊቲ — ዘነበወርቅ'
+];
 const $=id=>document.getElementById(id);let app,auth,db,user=null,passengerPos=null,driverWatch=null,unsub=null,currentRole=null;
 for(const id of ['pickup','destination'])areas.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;$(id).appendChild(o)});
 function notice(msg,bad=false){$('notice').textContent=msg;$('notice').className='status'+(bad?' error':'')}
