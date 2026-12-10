@@ -298,7 +298,8 @@ function publishTrip() {
   if (new Date(date + "T00:00:00") < new Date(new Date().toDateString())) {
     alert(english ? "Choose a future date." : "የወደፊት ቀን ይምረጡ።");
     return;
-  }
+  };
+
 
   trips.push({ name, phone, from, to, date, seats, fare });
   localStorage.setItem("addisTrips", JSON.stringify(trips));
