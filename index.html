@@ -631,8 +631,8 @@ let r=localStorage.getItem('cityGoRole');
 if(r==='driver'||r==='passenger')changeRole(r);  
 }  
 });  
-}catch(e){say('Firebase ግንኙነት አልተሳካም: '+e.message,true)}  
   
+}catch(e){say('Firebase ግንኙነት አልተሳካም: '+e.message,true)}
 if('serviceWorker'in navigator){  
 window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));  
 }  
