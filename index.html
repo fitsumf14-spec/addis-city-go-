@@ -94,8 +94,6 @@ function loadMyTrips(){
     ?mine.map(t=>tripCard(t,true)).join('')
     :'እስካሁን ጉዞ የለዎትም።';
 }
-function loadMyTrips(){if(!user)return;const mine=allTrips.filter(t=>t.passengerId===user.uid||t.driverId===user.uid);$('myTripsList').innerHTML=mine.length?mine.map(t=>tripCard(t,true)).join(''):'እስካሁን ጉዞ የለዎትም።'
-}
 $('myPassengerBtn').onclick=()=>{role='passenger';localStorage.setItem('cityGoRole',role);loadMyTrips()};$('myDriverBtn').onclick=()=>{role='driver';localStorage.setItem('cityGoRole',role);loadMyTrips()};
 $('findBtn').onclick=async()=>{if(!user)return toast('ግንኙነት እየተዘጋጀ ነው');const pickup=$('pickup').value,destination=$('destination').value;if(pickup===destination)return toast('መነሻና መድረሻ የተለያዩ ይሁኑ።');try{await addDoc(collection(db,'trips'),{  {
   passengerUid:user.uid,
@@ -134,16 +132,31 @@ showPage('myTripsPage');
 }
 };
 
+function announceTrip(message){
+  toast(message);
+
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.lang = 'am-ET';
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+  }
+}
+
 async function tripAction(id,action){
   const t=allTrips.find(x=>x.id===id);
   if(!t)return;
 
   try{
-    constref=doc(db,'trips',id);
-
+    
+const ref=doc(db,'trips',id);
     if(action==='offer'){
-if(role!=='driver'||t.status!
-=='open'||t.driverUid)return toast('ይህን 
+if(role!=='driver'||t.status!=='open'||t.driverUid)
+return toast('ይህን 
 ጉዞ ማቅረብ አይችሉም።');
       const f=Number(prompt('የሚያቀርቡትን 
 ዋጋ በብር ያስገቡ፦'));
@@ -174,8 +187,16 @@ if(role!=='driver'||t.status!
       if(t.passengerUid!==user.uid)return toast('ፈቃድ የለዎትም');
       await updateDoc(ref,{status:'cancelled',cancelledAt:serverTimestamp()});
     }
-
-    toast('የጉዞ ሁኔታ ተቀይሯል።');
+const messages = {
+  accept: 'ጉዞውን ተቀብያለሁ።',
+  arrived: 'አሽከርካሪው ደርሷል።',
+  start: 'ጉዞው ተጀምሯል።',
+  complete: 'ጉዞው ተጠናቋል።',
+  offer: 'የጉዞ ዋጋ ቀርቧል።',
+  cancel: 'ጉዞው ተሰርዟል።'
+};
+announceTrip(messages[action] || 'የጉዞ ሁኔታ ተቀይሯል።');
+    
   }catch(e){
     console.error(e);
     toast('ማስተካከል አልተሳካም። የFirebase Rules ፈቃድ ይፈትሹ።');
