@@ -49,19 +49,222 @@ function updateIdentity(p={}){const name=[p.firstName,p.lastName].filter(Boolean
 async function loadProfile(){if(!user)return;try{const s=await getDoc(doc(db,'users',user.uid));const p=s.exists()?s.data():{};updateIdentity(p);adminClaim=!!(await user.getIdTokenResult(true)).claims.admin;$('adminMenu').classList.toggle('hidden',!adminClaim);}catch(e){console.error(e);toast('የፕሮፋይል መረጃ መጫን አልተቻለም።')}}
 $('saveProfile').onclick=async()=>{if(!user)return toast('መጀመሪያ ይጠብቁ');const p={firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),birthDate:$('birthDate').value,region:$('region').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),updatedAt:serverTimestamp()};try{await setDoc(doc(db,'users',user.uid),p,{merge:true});updateIdentity(p);toast('ፕሮፋይሉ ተቀምጧል።')}catch(e){console.error(e);toast('ማስቀመጥ አልተቻለም። Firebase Rules ይፈትሹ።')}};
 function subscribeTrips(){unsubs.forEach(f=>f());unsubs=[];const q=query(collection(db,'trips'),limit(100));unsubs.push(onSnapshot(q,s=>{allTrips=s.docs.map(d=>({id:d.id,...d.data()}));renderRides();loadMyTrips()},e=>{console.error(e);$('ridesList').textContent='የጉዞ መረጃ አልተጫነም። Firestore Rules ወይም Index ይፈትሹ።'}))}
-function tripCard(t,owner=false){const mine=t.passengerId===user?.uid,driver=t.driverId===user?.uid;const price=t.fare?`${t.fare} ብር`:'ዋጋ እየተጠበቀ';let buttons='';if(role==='driver'&&!mine&&t.driverId!==user?.uid&&t.status==='open')buttons=`<button class="btn" data-offer="${t.id}">ዋጋ አቅርብ</button>`;if(mine&&t.status==='offered')buttons=`<button class="btn" data-accept="${t.id}">ዋጋውን ተቀበል</button>`;if((mine||driver)&&t.status==='accepted')buttons=`<button class="btn light" data-arrived="${t.id}">ደርሻለሁ</button><button class="btn" data-start="${t.id}">ጉዞ ጀምር</button>`;if((mine||driver)&&t.status==='arrived')buttons=`<button class="btn" data-start="${t.id}">ጉዞ ጀምር</button>`;if((mine||driver)&&t.status==='started')buttons=`<button class="btn" data-complete="${t.id}">ጉዞ ጨርስ</button>`;if(mine&&['open','offered'].includes(t.status))buttons+=`<button class="btn danger" data-cancel="${t.id}">ሰርዝ</button>`;return `<div class="trip"><strong>${esc(t.pickup)} → ${esc(t.destination)}</strong><div class="meta">${esc(t.travelDate||'ዛሬ')} ${esc(t.travelTime||'')} · ${esc(t.carType||'ጉዞ')} · ${t.seats||1} መቀመጫ</div><div class="row"><span class="status">${esc(statusText(t.status))}</span><b>${price}</b></div>${t.driverName?`<div class="meta">አሽከርካሪ፦ ${esc(t.driverName)}</div>`:''}<div class="actions">${buttons}</div></div>`}
-functi
-function renderRides(){const list=allTrips.filter(t=>t.status==='open'&&t.passengerId!==user?.uid);$('ridesList').innerHTML=list.length?list.map(t=>tripCard(t)).join(''):'አሁን የሚታዩ ክፍት ጉዞዎች የሉም።'}
-function loadMyTrips(){if(!user)return;const mine=allTrips.filter(t=>t.passengerId===user.uid||t.driverId===user.uid);$('myTripsList').innerHTML=mine.length?mine.map(t=>tripCard(t,true)).join(''):'እስካሁን ጉዞ የለዎትም።'}
+function tripCard(t,owner=false){
+  const mine=t.passengerUid===user?.uid;
+  const driver=t.driverUid===user?.uid;
+  const price=t.fare?`${t.fare} ብር`:'ዋጋ እየተጠበቀ';
+  let buttons='';
+
+  if(role==='driver'&&!mine&&!driver&&t.status==='open')
+    buttons=`<button class="btn" data-offer="${t.id}">ዋጋ አቅርብ</button>`;
+
+  if(mine&&t.status==='offered')
+    buttons=`<button class="btn" data-accept="${t.id}">ዋጋውን ተቀበል</button>`;
+
+  if(driver&&t.status==='accepted')
+    buttons=`<button class="btn light" data-arrived="${t.id}">ደርሻለሁ</button>`;
+
+  if(driver&&t.status==='arrived')
+    buttons=`<button class="btn" data-start="${t.id}">ጉዞ ጀምር</button>`;
+
+  if(driver&&t.status==='started')
+    buttons=`<button class="btn" data-complete="${t.id}">ጉዞ ጨርስ</button>`;
+
+  if(mine&&['open','offered'].includes(t.status))
+    buttons+=`<button class="btn danger" data-cancel="${t.id}">ሰርዝ</button>`;
+
+  return `<div class="trip"><strong>${esc(t.pickup)} → ${esc(t.destination)}</strong><div class="meta">${esc(t.travelDate||'ዛሬ')} ${esc(t.travelTime||'')} · ${esc(t.carType||'ጉዞ')} · ${t.seats||1} መቀመጫ</div><div class="row"><span class="status">${esc(statusText(t.status))}</span><b>${price}</b></div>${t.driverName?`<div class="meta">አሽከርካሪ፦ ${esc(t.driverName)}</div>`:''}<div class="actions">${buttons}</div></div>`;
+}
+
+function renderRides(){
+  const list=allTrips.filter(
+    t=>t.status==='open'&&t.passengerUid!==user?.uid
+  );
+  $('ridesList').innerHTML=list.length
+    ?list.map(t=>tripCard(t)).join('')
+    :'አሁን የሚታዩ ክፍት ጉዞዎች የሉም።';
+}
+
+function loadMyTrips(){
+  if(!user)return;
+  const mine=allTrips.filter(t=>
+    t.passengerUid===user.uid||t.driverUid===user.uid
+  );
+  $('myTripsList').innerHTML=mine.length
+    ?mine.map(t=>tripCard(t,true)).join('')
+    :'እስካሁን ጉዞ የለዎትም።';
+}
+function loadMyTrips(){if(!user)return;const mine=allTrips.filter(t=>t.passengerId===user.uid||t.driverId===user.uid);$('myTripsList').innerHTML=mine.length?mine.map(t=>tripCard(t,true)).join(''):'እስካሁን ጉዞ የለዎትም።'
+}
 $('myPassengerBtn').onclick=()=>{role='passenger';localStorage.setItem('cityGoRole',role);loadMyTrips()};$('myDriverBtn').onclick=()=>{role='driver';localStorage.setItem('cityGoRole',role);loadMyTrips()};
-$('findBtn').onclick=async()=>{if(!user)return toast('ግንኙነት እየተዘጋጀ ነው');const pickup=$('pickup').value,destination=$('destination').value;if(pickup===destination)return toast('መነሻና መድረሻ የተለያዩ ይሁኑ።');try{await addDoc(collection(db,'trips'),{passengerId:user.uid,pickup,destination,status:'open',tripType:'on_demand',seats:1,carType:'ታክሲ',pickupLat:myLat,pickupLng:myLng,createdAt:serverTimestamp(),expiresAt:Date.now()+4*86400000});toast('የጉዞ ጥያቄዎ ተልኳል።');showPage('myTripsPage')}catch(e){console.error(e);toast('ጉዞ መላክ አልተቻለም። Rules ይፈትሹ።')}};
-$('publishBtn').onclick=async()=>{if(!user)return toast('እባክዎ ይጠብቁ');const a=$('driverPickup').value,b=$('driverDestination').value,date=$('travelDate').value,time=$('travelTime').value,seats=Number($('seats').value),fare=Number($('fare').value);if(a===b||!date||!time||!fare||fare<1||seats<1||seats>8)return toast('ሁሉንም መረጃ በትክክል ያስገቡ።');const max=new Date();max.setDate(max.getDate()+4);if(new Date(date+'T'+time)>max)return toast('እስከ 4 ቀን ብቻ ቀድመው ማስመዝገብ ይችላሉ።');try{const p=await getDoc(doc(db,'users',user.uid));const name=p.exists()?`${p.data().firstName||''} ${p.data().lastName||''}`.trim():'';const base={driverId:user.uid,driverName:name,pickup:a,destination:b,travelDate:date,travelTime:time,seats,fare,carType:$('carType').value,status:'open',tripType:'scheduled',createdAt:serverTimestamp(),expiresAt:Date.now()+4*86400000};await addDoc(collection(db,'trips'),base);if($('returnTrip').checked){if(!$('returnDate').value||!$('returnTime').value)throw new Error('የመመለሻ ቀንና ሰዓት ያስገቡ።');await addDoc(collection(db,'trips'),{...base,pickup:b,destination:a,travelDate:$('returnDate').value,travelTime:$('returnTime').value,returnOf:true})}toast('ጉዞዎ ተመዝግቧል።');showPage('myTripsPage')}catch(e){console.error(e);toast(e.message||'ማስመዝገብ አልተቻለም።')}};
+$('findBtn').onclick=async()=>{if(!user)return toast('ግንኙነት እየተዘጋጀ ነው');const pickup=$('pickup').value,destination=$('destination').value;if(pickup===destination)return toast('መነሻና መድረሻ የተለያዩ ይሁኑ።');try{await addDoc(collection(db,'trips'),{  {
+  passengerUid:user.uid,
+  pickup,
+  destination,
+  status:'open',
+  tripType:'on_demand',
+  seats:1,
+  carType:'ታክሲ',
+  pickupLat:myLat,
+  pickupLng:myLng,
+  createdAt:serverTimestamp(),
+  expiresAt:Date.now()+4*86400000
+} 
+  }catch(e){
+    console.error(e);
+    toast('ጉዞ መላክ አልተቻለም። Rules ይፈትሹ።');
+  }
+};
+$('publishBtn').onclick=async()=>{if(!user)return toast('እባክዎ ይጠብቁ');const a=$('driverPickup').value,b=$('driverDestination').value,date=$('travelDate').value,time=$('travelTime').value,seats=Number($('seats').value),fare=Number($('fare').value);if(a===b||!date||!time||!fare||fare<1||seats<1||seats>8)return toast('ሁሉንም መረጃ በትክክል ያስገቡ።');const max=new Date();max.setDate(max.getDate()+4);if(new Date(date+'T'+time)>max)return toast('እስከ 4 ቀን ብቻ ቀድመው ማስመዝገብ ይችላሉ።');try{const p=await getDoc(doc(db,'users',user.uid));const name=p.exists()?`${p.data().firstName||''} ${p.data().lastName||''}`.trim():'';const base={driverUid:user.uid.uid,driverName:name,pickup:a,destination:b,travelDate:date,travelTime:time,seats,fare,carType:$('carType').value,status:'open',tripType:'scheduled',createdAt:serverTimestamp(),expiresAt:Date.now()+4*86400000};await addDoc(collection(db,'trips'),base);if($('returnTrip').checked){if(!$('returnDate').value||!$('returnTime').value)throw new Error('የመመለሻ ቀንና ሰዓት ያስገቡ።');
+await addDoc(collection(db,'trips'),{
+  ...base,
+  pickup:b,
+  destination:a,
+  travelDate:$('returnDate').value,
+  travelTime:$('returnTime').value,
+  
+  returnOf:true
+});
+}
+toast('ጉዞዎ ተመዝግቧል።');
+showPage('myTripsPage');
+}catch(e){
+  console.error(e);
+  toast(e.message||'ማስመዝገብ አልተሳካም።');
+}
+};
+
+async function tripAction(id,action){
+  const t=allTrips.find(x=>x.id===id);
+  if(!t)return;
+
+  try{
+    constref=doc(db,'trips',id);
+
+    if(action==='offer'){
+if(role!=='driver'||t.status!
+=='open'||t.driverUid)return toast('ይህን 
+ጉዞ ማቅረብ አይችሉም።');
+      const f=Number(prompt('የሚያቀርቡትን 
+ዋጋ በብር ያስገቡ፦'));
+      if(!Number.isFinite(f)||f<1)return;
+      await updateDoc(ref,{
+        fare:f,
+        driverUid:user.uid,
+        status:'offered',
+        offeredAt:serverTimestamp()
+      });
+    }else if(action==='accept'){
+      if(t.passengerUid!==user.uid)return toast('ፈቃድ የለዎትም');
+      if(t.status!=='offered')return;
+      await updateDoc(ref,{
+        status:'accepted',
+        acceptedAt:serverTimestamp()
+      });
+    }else if(action==='arrived'){
+      if(t.driverUid!==user.uid||t.status!=='accepted')return toast('ፈቃድ የለዎትም');
+      await updateDoc(ref,{status:'arrived',arrivedAt:serverTimestamp()});
+    }else if(action==='start'){
+      if(t.driverUid!==user.uid||t.status!=='arrived')return toast('ፈቃድ የለዎትም');
+      await updateDoc(ref,{status:'started',startedAt:serverTimestamp()});
+    }else if(action==='complete'){
+      if(t.driverUid!==user.uid||t.status!=='started')return toast('ፈቃድ የለዎትም');
+      await updateDoc(ref,{status:'completed',completedAt:serverTimestamp()});
+    }else if(action==='cancel'){
+      if(t.passengerUid!==user.uid)return toast('ፈቃድ የለዎትም');
+      await updateDoc(ref,{status:'cancelled',cancelledAt:serverTimestamp()});
+    }
+
+    toast('የጉዞ ሁኔታ ተቀይሯል።');
+  }catch(e){
+    console.error(e);
+    toast('ማስተካከል አልተሳካም። የFirebase Rules ፈቃድ ይፈትሹ።');
+  }
+}
 $('returnTrip').onchange=()=>$('returnFields').classList.toggle('hidden',!$('returnTrip').checked);
-async function tripAction(id,action){const t=allTrips.find(x=>x.id===id);if(!t)return;try{const ref=doc(db,'trips',id);if(action==='offer'){const f=Number(prompt('የሚያቀርቡትን ዋጋ በብር ያስገቡ፦'));if(!f||f<1)return;await updateDoc(ref,{fare:f,driverId:user.uid,status:'offered',offeredAt:serverTimestamp()})}else if(action==='accept'){if(t.passengerId!==user.uid)return toast('ፈቃድ የለዎትም');await updateDoc(ref,{status:'accepted',acceptedAt:serverTimestamp()})}else if(action==='arrived')await updateDoc(ref,{status:'arrived',arrivedAt:serverTimestamp()});else if(action==='start')await updateDoc(ref,{status:'started',startedAt:serverTimestamp()});else if(action==='complete')await updateDoc(ref,{status:'completed',completedAt:serverTimestamp()});else if(action==='cancel')await updateDoc(ref,{status:'cancelled',cancelledAt:serverTimestamp()});toast('የጉዞ ሁኔታ ተቀይሯል።')}catch(e){console.error(e);toast('ማስተካከል አልተቻለም። የFirebase Rules ፈቃድ ይፈትሹ።')}}
+
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-offer],[data-accept],[data-arrived],[data-start],[data-complete],[data-cancel]');if(!b)return;const k=Object.keys(b.dataset)[0];tripAction(b.dataset[k],({offer:'offer',accept:'accept',arrived:'arrived',start:'start',complete:'complete',cancel:'cancel'})[k])});
-$('gpsBtn').onclick=()=>{if(!navigator.geolocation)return toast('GPS አይደገፍም።');navigator.geolocation.getCurrentPosition(pos=>{myLat=pos.coords.latitude;myLng=pos.coords.longitude;toast('የGPS ቦታ ተገኝቷል። አሁን ጉዞ መጠየቅ ይችላሉ።')},()=>toast('የLocation ፈቃድ ይክፈቱ።'),{enableHighAccuracy:true,timeout:12000})};)};on statusText(s){return ({open:'የሚጠብቅ ጥያቄ',offered:'ዋጋ ቀርቧል',accepted:'ተረጋግጧል',arrived:'አሽከርካሪ ደርሷል',started:'ጉዞ ተጀምሯል',completed:'ተጠናቋል',cancelled:'ተሰርዟል'})[s]||s}
-async function sos(){if(!user)return;let loc=null;if(navigator.geolocation)try{loc=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lng:p.coords.longitude}),reject,{enableHighAccuracy:true,timeout:8000}))}catch{}try{await addDoc(collection(db,'sosReports'),{userId:user.uid,location:loc,createdAt:serverTimestamp(),status:'reported'});toast(loc?'SOS ሪፖርትና ቦታ ተመዝግቧል። የአደጋ አገልግሎትን በቀጥታ ያነጋግሩ።':'SOS ሪፖርት ተመዝግቧል። GPS አልተገኘም።')}catch(e){toast('SOS ማስቀመጥ አልተቻለም።')}}$('sosBtn').onclick=sos;$('sosBtn2').onclick=sos;
-$('switchRole').onclick=()=>{role=role==='driver'?'passenger':'driver';localStorage.setItem('cityGoRole',role);toast(role==='driver'?'የአሽከርካሪ ሁነታ':'የተሳፋሪ ሁነታ');$('drawer').classList.add('hidden'); showPage(role==='driver'?'ridesPage':'homePage') ;$('signOutBtn').onclick=async()=>{try{await signOut(auth);localStorage.removeItem('cityGoRole');toast('ከመለያው ወጥተዋል።')}catch(e){toast('መውጣት አልተቻለም።')}};
+$('gpsBtn').onclick=()=>{
+  if(!navigator.geolocation)
+    return toast('GPS አይደገፍም።');
+
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      myLat=pos.coords.latitude;
+      myLng=pos.coords.longitude;
+      toast('የGPS ቦታ ተገኝቷል። አሁን ጉዞ መጠየቅ ይችላሉ።');
+    },
+    ()=>toast('የLocation ፈቃድ ይክፈቱ።'),
+    {enableHighAccuracy:true,timeout:12000}
+  );
+};
+
+function statusText(s){
+  return ({
+    open:'የሚጠብቅ ጥያቄ',
+    offered:'ዋጋ ቀርቧል',
+    accepted:'ተረጋግጧል',
+    arrived:'አሽከርካሪ ደርሷል',
+    started:'ጉዞ ተጀምሯል',
+    completed:'ተጠናቋል',
+    cancelled:'ተሰርዟል'
+  })[s]||s;
+}
+
+async function sos(){
+  if(!user)return;
+  let loc=null;
+
+  if(navigator.geolocation){
+    try{
+      loc=await new Promise((resolve,reject)=>
+        navigator.geolocation.getCurrentPosition(
+          p=>resolve({
+            lat:p.coords.latitude,
+            lng:p.coords.longitude
+          }),
+          reject,
+          {enableHighAccuracy:true,timeout:8000}
+        )
+      );
+    }catch(e){}
+  }
+
+  try{
+    await addDoc(collection(db,'sosReports'),{
+      uid:user.uid,
+      location:loc,
+      createdAt:serverTimestamp(),
+      status:'reported'
+    });
+    toast('SOS ሪፖርት ተመዝግቧል።');
+  }catch(e){
+    console.error(e);
+    toast('SOS ማስቀመጥ አልተቻለም።');
+  }
+}
+
+$('sosBtn').onclick=sos;
+$('sosBtn2').onclick=sos;
+$('switchRole').onclick=()=>{
+  role=role==='driver'?'passenger':'driver';
+  localStorage.setItem('cityGoRole',role);
+  toast(role==='driver'?'የአሽከርካሪ ሁነታ':'የተሳፋሪ ሁነታ');
+  $('drawer').classList.add('hidden');
+  showPage(role==='driver'?'ridesPage':'homePage');
+};
+
+$('signOutBtn').onclick=async()=>{
+  try{
+    await signOut(auth);
+    localStorage.removeItem('cityGoRole');
+    toast('ከመለያው ወጥተዋል።');
+  }catch(e){
+    toast('መውጣት አልተቻለም።');
+  }
+};
+
 $('deleteAccountBtn').onclick=()=>toast('መለያ መሰረዝ በደህንነት የአገልጋይ ሂደት መፈጸም አለበት። ድጋፍን ያነጋግሩ።');$('saveCommission').onclick=async()=>{if(!adminClaim)return toast('የአስተዳዳሪ ፈቃድ የለዎትም።');const v=Number($('adminCommission').value);if(v<0||v>30)return toast('0 እስከ 30 ብቻ ያስገቡ።');try{await setDoc(doc(db,'settings','platform'),{commission:v,updatedAt:serverTimestamp()},{merge:true});commission=v;$('commissionText').textContent=v+'%';toast('ኮሚሽን ተቀምጧል።')}catch(e){toast('ማስቀመጥ አልተቻለም።')}};
 $('langBtn').onclick=()=>toast('የእንግሊዝኛ ትርጉም በሚቀጥለው የቋንቋ ማሻሻያ ይጨመራል።');
 onAuthStateChanged(auth,async u=>{user=u;if(!u){signInAnonymously(auth).catch(e=>{console.error(e);toast('Firebase መገናኘት አልተቻለም። Authentication ይፈትሹ።')});return}await loadProfile();subscribeTrips();try{const s=await getDoc(doc(db,'settings','platform'));if(s.exists()){commission=Number(s.data().commission??5);$('commissionText').textContent=commission+'%';$('adminCommission').value=commission}}catch(e){console.warn(e)}});
@@ -174,5 +377,67 @@ $('langBtn').onclick = () => {
 
 applyLanguage();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('SW',e)));
+
+const addisAreas = [
+  'ሳሪስ',
+  'ሳሪስ አቦ',
+  'ቃሊቲ',
+  'አቃቂ',
+  'ጎፋ',
+  'ጎፋ መብራት ሀይል',
+  'ጎተራ',
+  'መካኒሳ',
+  'ጀሞ',
+  'ላፍቶ',
+  'ለቡ',
+  'ረጲ',
+  'ቦሌ',
+  'ቦሌ ሚካኤል',
+  'ቦሌ ሩዋንዳ',
+  'ገርጂ',
+  'መገናኛ',
+  'ኮተቤ',
+  'አያት',
+  'ሲኤምሲ',
+  'ሰሚት',
+  'ጎሮ',
+  'ፊጋ',
+  'ፒያሳ',
+  'መርካቶ',
+  'ሜክሲኮ',
+  'ለገሃር',
+  'ካዛንቺስ',
+  'ኡራኤል',
+  'ኦሎምፒያ',
+  'ወሎ ሰፈር',
+  'ሽሮ ሜዳ',
+  'አራት ኪሎ',
+  'ስድስት ኪሎ',
+  'ጉለሌ',
+  'እንጦጦ',
+  'አስኮ',
+  'ኮልፌ',
+  'ቤቴል',
+  'አየር ጤና',
+  'ጦር ሀይሎች',
+  'ዘነበወርቅ',
+  'ሰበታ',
+  'ቡራዩ',
+  'ሱሉልታ',
+  'ላጋ ጣፎ',
+  'ዱከም',
+  'ገላን',
+  'ሆለታ',
+  'ቢሾፍቱ'
+];
+
+['pickup','destination','driverPickup','driverDestination'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){
+    el.innerHTML='<option value="">ቦታ ይምረጡ</option>'+
+      addisAreas.map(a=>`<option value="${a}">${a}</option>`).join('');
+  }
+});
+
 </script>
 </body></html>
