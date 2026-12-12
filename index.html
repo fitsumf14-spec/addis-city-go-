@@ -60,6 +60,113 @@ $('deleteAccountBtn').onclick=()=>toast('መለያ መሰረዝ በደህንነ�
 $('langBtn').onclick=()=>toast('የእንግሊዝኛ ትርጉም በሚቀጥለው የቋንቋ ማሻሻያ ይጨመራል።');
 onAuthStateChanged(auth,async u=>{user=u;if(!u){signInAnonymously(auth).catch(e=>{console.error(e);toast('Firebase መገናኘት አልተቻለም። Authentication ይፈትሹ።')});return}await loadProfile();subscribeTrips();try{const s=await getDoc(doc(db,'settings','platform'));if(s.exists()){commission=Number(s.data().commission??5);$('commissionText').textContent=commission+'%';$('adminCommission').value=commission}}catch(e){console.warn(e)}});
 const today=new Date();$('travelDate').min=today.toISOString().slice(0,10);$('travelDate').max=new Date(today.getTime()+4*86400000).toISOString().slice(0,10);
+// CITY GO ADDIS - Amharic / English
+let appLanguage = localStorage.getItem('cityGoLanguage') || 'am';
+
+const translations = {
+'መነሻ':'Home',
+'ጉዞዎች':'Rides',
+'አቅርብ':'Offer a ride',
+'ክፍያ':'Payment',
+'ማውጫ':'Menu',
+'ሰላም! ወዴት መሄድ ይፈልጋሉ?':'Hello! Where would you like to go?',
+'በአዲስ አበባ ውስጥ ጉዞዎን ያቅዱ።':'Plan your trip in Addis Ababa.',
+'📍 ጉዞ ፈልግ':'📍 Find a ride',
+'መነሻ ቦታ':'Pickup location',
+'መድረሻ':'Destination',
+'📍 አሁን ያለሁበት':'📍 My location',
+'ጉዞ ፈልግ':'Find a ride',
+'🚘 የእኔ ጉዞዎች':'🚘 My trips',
+'ጉዞዎቼን ክፈት':'Open my trips',
+'🛡️ ደህንነት':'🛡️ Safety',
+'SOS እርዳታ':'SOS Help',
+'የሚገኙ ጉዞዎች':'Available rides',
+'ጉዞ አቅርብ':'Offer a ride',
+'የአሽከርካሪ ጉዞ ማስመዝገቢያ':'Driver trip registration',
+'ቀን':'Date',
+'ሰዓት':'Time',
+'የመቀመጫ ብዛት':'Number of seats',
+'የሚጠይቁት ዋጋ (ብር)':'Your fare (ETB)',
+'የመኪና አይነት':'Vehicle type',
+'ታክሲ':'Taxi',
+'ሚኒባስ':'Minibus',
+'ሌላ':'Other',
+'የመመለሻ ጉዞም አለኝ':'I also have a return trip',
+'የመመለሻ ቀን':'Return date',
+'የመመለሻ ሰዓት':'Return time',
+'ጉዞዬን አስመዝግብ':'Publish my trip',
+'እንደ ተሳፋሪ':'As passenger',
+'እንደ አሽከርካሪ':'As driver',
+'የክፍያ መረጃ':'Payment information',
+'የእኔ ፕሮፋይል':'My profile',
+'ስም':'First name',
+'የአባት ስም':'Last name',
+'የትውልድ ቀን':'Date of birth',
+'ከተማ / አካባቢ':'City / Area',
+'ኢሜይል':'Email',
+'ስልክ ቁጥር':'Phone number',
+'መረጃዬን አስቀምጥ':'Save my information',
+'እገዛና ደህንነት':'Help and safety',
+'የደህንነት ማዕከል':'Safety center',
+'የግላዊነት ጥበቃ':'Privacy protection',
+'ውጣ':'Sign out',
+'የባለቤት መቆጣጠሪያ':'Owner control',
+'ዋጋ አቅርብ':'Offer a fare',
+'ዋጋውን ተቀበል':'Accept the fare',
+'ደርሻለሁ':'I have arrived',
+'ጉዞ ጀምር':'Start trip',
+'ጉዞ ጨርስ':'Complete trip',
+'ሰርዝ':'Cancel',
+'የሚጠብቅ ጥያቄ':'Waiting for driver',
+'ዋጋ ቀርቧል':'Fare offered',
+'ተረጋግጧል':'Confirmed',
+'አሽከርካሪ ደርሷል':'Driver arrived',
+'ጉዞ ተጀምሯል':'Trip started',
+'ተጠናቋል':'Completed',
+'ተሰርዟል':'Cancelled'
+};
+
+function applyLanguage() {
+  const english = appLanguage === 'en';
+
+  document.documentElement.lang = appLanguage;
+  $('langBtn').textContent = english ? 'EN' : 'አማ';
+
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+  while (node = walker.nextNode()) {
+    const original = node.textContent.trim();
+    if (!original) continue;
+
+    if (english && translations[original]) {
+      node.textContent = node.textContent.replace(
+        original,
+        translations[original]
+      );
+    } else if (!english) {
+      const englishText = Object.keys(translations)
+        .find(key => translations[key] === original);
+      if (englishText) {
+        node.textContent = node.textContent.replace(
+          original,
+          englishText
+        );
+      }
+    }
+  }
+}
+
+$('langBtn').onclick = () => {
+  appLanguage = appLanguage === 'am' ? 'en' : 'am';
+  localStorage.setItem('cityGoLanguage', appLanguage);
+  location.reload();
+};
+
+applyLanguage();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('SW',e)));
 </script>
 </body></html>
