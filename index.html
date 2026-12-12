@@ -95,7 +95,43 @@ function loadMyTrips(){
     :'እስካሁን ጉዞ የለዎትም።';
 }
 $('myPassengerBtn').onclick=()=>{role='passenger';localStorage.setItem('cityGoRole',role);loadMyTrips()};$('myDriverBtn').onclick=()=>{role='driver';localStorage.setItem('cityGoRole',role);loadMyTrips()};
-$('findBtn').onclick=async()=>{if(!user)return toast('ግንኙነት እየተዘጋጀ ነው');const pickup=$('pickup').value,destination=$('destination').value;if(pickup===destination)return toast('መነሻና መድረሻ የተለያዩ ይሁኑ።');try{await addDoc(collection(db,'trips'),{  {
+
+$('findBtn').onclick=async()=>{
+  if(!user)return toast('ግንኙነት እየተዘጋጀ ነው');
+
+  const pickup=$('pickup').value;
+  const destination=$('destination').value;
+
+  if(!pickup||!destination)
+    return toast('መነሻና መድረሻ ያስገቡ።');
+
+  if(pickup===destination)
+    return toast('መነሻና መድረሻ የተለያዩ ይሁኑ።');
+
+  try{
+    await addDoc(collection(db,'trips'),{
+      passengerUid:user.uid,
+      pickup,
+      destination,
+      status:'open',
+      tripType:'on_demand',
+      seats:1,
+      carType:'ታክሲ',
+      pickupLat:myLat,
+      pickupLng:myLng,
+      createdAt:serverTimestamp(),
+      expiresAt:Date.now()+4*86400000
+    });
+
+    toast('የጉዞ ጥያቄዎ ተልኳል።');
+    showPage('myTripsPage');
+
+  }catch(e){
+    console.error(e);
+    toast('ጉዞ መላክ አልተቻለም። Firebase Rules ይፈትሹ።');
+  }
+};
+
   passengerUid:user.uid,
   pickup,
   destination,
