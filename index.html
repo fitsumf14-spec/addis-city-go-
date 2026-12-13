@@ -137,24 +137,12 @@ $('findBtn').onclick=async()=>{
   }
 };
 
-  passengerUid:user.uid,
-  pickup,
-  destination,
-  status:'open',
-  tripType:'on_demand',
-  seats:1,
-  carType:'ታክሲ',
-  pickupLat:myLat,
-  pickupLng:myLng,
-  createdAt:serverTimestamp(),
-  expiresAt:Date.now()+4*86400000
-} 
   }catch(e){
     console.error(e);
     toast('ጉዞ መላክ አልተቻለም። Rules ይፈትሹ።');
   }
 };
-$('publishBtn').onclick=async()=>{if(!user)return toast('እባክዎ ይጠብቁ');const a=$('driverPickup').value,b=$('driverDestination').value,date=$('travelDate').value,time=$('travelTime').value,seats=Number($('seats').value),fare=Number($('fare').value);if(a===b||!date||!time||!fare||fare<1||seats<1||seats>8)return toast('ሁሉንም መረጃ በትክክል ያስገቡ።');const max=new Date();max.setDate(max.getDate()+4);if(new Date(date+'T'+time)>max)return toast('እስከ 4 ቀን ብቻ ቀድመው ማስመዝገብ ይችላሉ።');try{const p=await getDoc(doc(db,'users',user.uid));const name=p.exists()?`${p.data().firstName||''} ${p.data().lastName||''}`.trim():'';const base={driverUid:user.uid.uid,driverName:name,pickup:a,destination:b,travelDate:date,travelTime:time,seats,fare,carType:$('carType').value,status:'open',tripType:'scheduled',createdAt:serverTimestamp(),expiresAt:Date.now()+4*86400000};await addDoc(collection(db,'trips'),base);if($('returnTrip').checked){if(!$('returnDate').value||!$('returnTime').value)throw new Error('የመመለሻ ቀንና ሰዓት ያስገቡ።');
+$('publishBtn').onclick=async()=>{if(!user)return toast('እባክዎ ይጠብቁ');const a=$('driverPickup').value,b=$('driverDestination').value,date=$('travelDate').value,time=$('travelTime').value,seats=Number($('seats').value),fare=Number($('fare').value);if(a===b||!date||!time||!fare||fare<1||seats<1||seats>8)return toast('ሁሉንም መረጃ በትክክል ያስገቡ።');const max=new Date();max.setDate(max.getDate()+4);if(new Date(date+'T'+time)>max)return toast('እስከ 4 ቀን ብቻ ቀድመው ማስመዝገብ ይችላሉ።');try{const p=await getDoc(doc(db,'users',user.uid));const name=p.exists()?`${p.data().firstName||''} ${p.data().lastName||''}`.trim():'';const base={ driverUid:user.uid,driverName:name,pickup:a,destination:b,travelDate:date,travelTime:time,seats,fare,carType:$('carType').value,status:'open',tripType:'scheduled',createdAt:serverTimestamp(),expiresAt:Date.now()+4*86400000};await addDoc(collection(db,'trips'),base);if($('returnTrip').checked){if(!$('returnDate').value||!$('returnTime').value)throw new Error('የመመለሻ ቀንና ሰዓት ያስገቡ።');
 await addDoc(collection(db,'trips'),{
   ...base,
   pickup:b,
